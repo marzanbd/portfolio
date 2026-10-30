@@ -61,7 +61,7 @@ export const CosmicFooter: React.FC<CosmicFooterProps> = ({
           Available for System Integration, Cloud &amp; DevOps Engineering, and Full-Stack Development opportunities globally and across Bangladesh.
         </motion.p>
 
-        {/* One-Click Contact Buttons Grid with Icons8 Liquid Glass 3D Icons */}
+        {/* One-Click Contact Buttons Grid (Original GitHub, LinkedIn, WhatsApp & Email icons preserved) */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -70,33 +70,33 @@ export const CosmicFooter: React.FC<CosmicFooterProps> = ({
           className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-2xl"
         >
           {/* WhatsApp Direct Button */}
-          <div className="group flex items-center rounded-2xl bg-[#0B0B0E] border border-white/[0.22] hover:border-white/50 text-white p-1 shadow-[0_0_40px_rgba(255,255,255,0.08)] transition-all">
+          <div className="group flex items-center rounded-2xl bg-white text-[#050507] p-1 shadow-[0_0_40px_rgba(255,255,255,0.2)]">
             <a
               href={PROFILE_DATA.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 flex items-center justify-between px-5 py-3.5 rounded-xl hover:bg-white/[0.04] transition-colors text-left"
+              className="flex-1 flex items-center justify-between px-5 py-3.5 rounded-xl hover:bg-black/5 transition-colors text-left"
             >
-              <div className="flex items-center gap-3.5">
-                <GlassIcon name="whatsapp" className="w-7 h-7 shrink-0" />
+              <div className="flex items-center gap-3">
+                <GlassIcon name="whatsapp" className="w-4 h-4 text-[#050507]" />
                 <div>
-                  <span className="font-mono text-[10px] uppercase tracking-wider block text-[#A1A1AA]">
+                  <span className="font-mono text-[10px] uppercase tracking-wider block opacity-70">
                     Chat on WhatsApp
                   </span>
-                  <span className="font-mono text-xs sm:text-sm font-medium text-white">
+                  <span className="font-mono text-xs sm:text-sm font-medium">
                     {PROFILE_DATA.phone}
                   </span>
                 </div>
               </div>
-              <GlassIcon name="external-link" className="w-4 h-4 opacity-80" />
+              <GlassIcon name="external-link" className="w-4 h-4 text-[#050507]" />
             </a>
             <button
               type="button"
               onClick={() => onCopyText(PROFILE_DATA.phone, 'WhatsApp / Phone')}
               title="Copy Phone Number"
-              className="p-3.5 rounded-xl hover:bg-white/[0.08] transition-colors border-l border-white/[0.08]"
+              className="p-3.5 rounded-xl hover:bg-black/10 transition-colors border-l border-black/10"
             >
-              <GlassIcon name="copy" className="w-4 h-4" />
+              <GlassIcon name="copy" className="w-4 h-4 text-[#050507]" />
             </button>
           </div>
 
@@ -106,8 +106,8 @@ export const CosmicFooter: React.FC<CosmicFooterProps> = ({
               href={`mailto:${PROFILE_DATA.email}`}
               className="flex-1 flex items-center justify-between px-5 py-3.5 rounded-xl hover:bg-white/[0.04] transition-colors text-left overflow-hidden"
             >
-              <div className="flex items-center gap-3.5 min-w-0">
-                <GlassIcon name="new-post" className="w-7 h-7 shrink-0" />
+              <div className="flex items-center gap-3 min-w-0">
+                <GlassIcon name="new-post" className="w-4 h-4 text-white/80" />
                 <div className="truncate">
                   <span className="font-mono text-[10px] uppercase tracking-wider block text-[#A1A1AA]">
                     Direct Email
@@ -117,7 +117,7 @@ export const CosmicFooter: React.FC<CosmicFooterProps> = ({
                   </span>
                 </div>
               </div>
-              <GlassIcon name="external-link" className="w-4 h-4 opacity-80 shrink-0" />
+              <GlassIcon name="external-link" className="w-4 h-4 text-[#A1A1AA] shrink-0" />
             </a>
             <button
               type="button"
@@ -136,8 +136,8 @@ export const CosmicFooter: React.FC<CosmicFooterProps> = ({
             rel="noopener noreferrer"
             className="flex items-center justify-between px-6 py-4 rounded-2xl bg-[#0B0B0E]/90 hover:bg-white/[0.06] border border-white/[0.1] hover:border-white/[0.3] transition-all text-left group"
           >
-            <div className="flex items-center gap-3.5">
-              <GlassIcon name="github" className="w-7 h-7 shrink-0" />
+            <div className="flex items-center gap-3">
+              <GlassIcon name="github" className="w-4 h-4 text-white/80" />
               <div>
                 <span className="font-mono text-[10px] uppercase tracking-wider block text-[#52525B]">
                   GitHub Profile
@@ -147,7 +147,7 @@ export const CosmicFooter: React.FC<CosmicFooterProps> = ({
                 </span>
               </div>
             </div>
-            <GlassIcon name="external-link" className="w-4 h-4 opacity-80" />
+            <GlassIcon name="external-link" className="w-4 h-4 text-[#A1A1AA] group-hover:text-white" />
           </a>
 
           {/* LinkedIn Profile Button */}
@@ -157,8 +157,8 @@ export const CosmicFooter: React.FC<CosmicFooterProps> = ({
             rel="noopener noreferrer"
             className="flex items-center justify-between px-6 py-4 rounded-2xl bg-[#0B0B0E]/90 hover:bg-white/[0.06] border border-white/[0.1] hover:border-white/[0.3] transition-all text-left group"
           >
-            <div className="flex items-center gap-3.5">
-              <GlassIcon name="linkedin" className="w-7 h-7 shrink-0" />
+            <div className="flex items-center gap-3">
+              <GlassIcon name="linkedin" className="w-4 h-4 text-white/80" />
               <div>
                 <span className="font-mono text-[10px] uppercase tracking-wider block text-[#52525B]">
                   LinkedIn Network
@@ -168,7 +168,7 @@ export const CosmicFooter: React.FC<CosmicFooterProps> = ({
                 </span>
               </div>
             </div>
-            <GlassIcon name="external-link" className="w-4 h-4 opacity-80" />
+            <GlassIcon name="external-link" className="w-4 h-4 text-[#A1A1AA] group-hover:text-white" />
           </a>
         </motion.div>
 

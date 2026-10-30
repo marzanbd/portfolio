@@ -1,10 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Server, CloudCog, Code2 } from 'lucide-react';
 import { SpotlightCard } from './SpotlightCard';
-import { GlassIcon, GlassIconName } from './GlassIcon';
 import { EXPERTISE_PILLARS } from '../data/portfolioData';
 
-const PILLAR_GLASS_ICONS: GlassIconName[] = ['server', 'cloud', 'code'];
+const PILLAR_ICONS = [Server, CloudCog, Code2];
 
 export const ExpertisePillars: React.FC = () => {
   return (
@@ -27,14 +27,14 @@ export const ExpertisePillars: React.FC = () => {
             </h2>
           </div>
           <p className="font-mono text-xs text-[#A1A1AA] max-w-md font-light">
-            Curated core capabilities across System Integration, Cloud DevOps &amp; Observability, and Full-Stack Application Engineering.
+            Curated core capabilities across System Integration, Cloud DevOps & Observability, and Full-Stack Application Engineering.
           </p>
         </motion.div>
 
         {/* 3 Cosmic Pillar Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {EXPERTISE_PILLARS.map((pillar, index) => {
-            const iconName = PILLAR_GLASS_ICONS[index] || 'server';
+            const IconComponent = PILLAR_ICONS[index] || Server;
             const points = pillar.constellationPoints;
             const polylinePoints = points.map((p) => `${p[0]},${p[1]}`).join(' ');
 
@@ -62,18 +62,24 @@ export const ExpertisePillars: React.FC = () => {
                       points={polylinePoints}
                     />
                     {points.map(([cx, cy], idx) => (
-                      <circle key={idx} cx={cx} cy={cy} r="1.6" fill="#FFFFFF" />
+                      <circle
+                        key={idx}
+                        cx={cx}
+                        cy={cy}
+                        r="1.6"
+                        fill="#FFFFFF"
+                      />
                     ))}
                   </svg>
 
                   <div>
-                    {/* Top Pillar Meta with Icons8 Liquid Glass 3D Icon */}
+                    {/* Top Pillar Meta */}
                     <div className="flex items-center justify-between mb-6">
                       <span className="font-mono text-[11px] tracking-[0.24em] text-[#A1A1AA] uppercase px-2.5 py-1 rounded bg-white/[0.04] border border-white/[0.08]">
                         {pillar.number}
                       </span>
-                      <div className="p-2.5 rounded-2xl bg-white/[0.04] border border-white/[0.1] shadow-[0_0_25px_rgba(255,255,255,0.06)]">
-                        <GlassIcon name={iconName} className="w-8 h-8" />
+                      <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-white">
+                        <IconComponent className="w-5 h-5" />
                       </div>
                     </div>
 
@@ -106,10 +112,7 @@ export const ExpertisePillars: React.FC = () => {
                   {/* Footer Telemetry Code */}
                   <div className="mt-8 pt-4 border-t border-white/[0.06] flex items-center justify-between font-mono text-[10px] text-[#52525B]">
                     <span>{pillar.metricsLabel}</span>
-                    <span className="inline-flex items-center gap-1 text-white/70">
-                      <GlassIcon name="checkmark" className="w-3.5 h-3.5" />
-                      VERIFIED
-                    </span>
+                    <span className="text-white/60">VERIFIED</span>
                   </div>
                 </SpotlightCard>
               </motion.div>
@@ -120,3 +123,4 @@ export const ExpertisePillars: React.FC = () => {
     </section>
   );
 };
+

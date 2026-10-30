@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { GlassIcon } from './GlassIcon';
+import { Compass, ShieldCheck, Cpu } from 'lucide-react';
 import { PROFILE_DATA } from '../data/portfolioData';
 
 export const PortraitSection: React.FC = () => {
@@ -37,7 +37,7 @@ export const PortraitSection: React.FC = () => {
           className="flex flex-col items-center text-center mb-14"
         >
           <span className="font-mono text-[11px] tracking-[0.28em] text-[#52525B] uppercase mb-2">
-            [ SECTION 03 // OPERATOR TELEMETRY &amp; PORTRAIT ]
+            [ SECTION 03 // OPERATOR TELEMETRY & PORTRAIT ]
           </span>
           <h2 className="font-display font-extralight text-2xl sm:text-4xl tracking-[0.12em] uppercase text-white">
             The Engineer Behind The Systems
@@ -66,7 +66,12 @@ export const PortraitSection: React.FC = () => {
                   strokeWidth="0.75"
                   strokeDasharray="4 10"
                 />
-                <circle cx="200" cy="10" r="3" fill="#FFFFFF" />
+                <circle
+                  cx="200"
+                  cy="10"
+                  r="3"
+                  fill="#FFFFFF"
+                />
               </svg>
 
               {/* Corner Crosshair Markers */}
@@ -85,6 +90,7 @@ export const PortraitSection: React.FC = () => {
 
               {/* Inner Portrait Frame */}
               <div className="relative w-full h-full rounded-xl overflow-hidden bg-[#08080C]">
+                {/* Top Progressive Blur Overlay Inside Frame that clears on scroll/hover */}
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#050507]/80 via-[#050507]/25 to-transparent z-10" />
 
                 <img
@@ -122,8 +128,8 @@ export const PortraitSection: React.FC = () => {
             transition={{ duration: 0.9, delay: 0.15 }}
             className="lg:col-span-7 flex flex-col justify-center space-y-6"
           >
-            <div className="inline-flex items-center gap-2.5 text-xs font-mono text-[#A1A1AA] uppercase tracking-widest">
-              <GlassIcon name="compass" className="w-5 h-5" />
+            <div className="inline-flex items-center gap-2 text-xs font-mono text-[#A1A1AA] uppercase tracking-widest">
+              <Compass className="w-3.5 h-3.5 text-white/80" />
               <span>Operational Profile // Verification</span>
             </div>
 
@@ -135,35 +141,35 @@ export const PortraitSection: React.FC = () => {
               {PROFILE_DATA.officialBio}
             </p>
 
-            {/* 3 Telemetry Status Pills with Liquid Glass Icons */}
+            {/* 3 Telemetry Status Pills */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-              <div className="group rounded-xl bg-[#0B0B0E]/90 border border-white/[0.08] hover:border-white/[0.22] p-4 transition-colors">
-                <div className="flex items-center gap-2.5 font-mono text-[10px] text-[#A1A1AA] uppercase tracking-widest mb-2">
-                  <GlassIcon name="processor" className="w-6 h-6" />
+              <div className="rounded-xl bg-[#0B0B0E]/90 border border-white/[0.08] p-4">
+                <div className="flex items-center gap-2 font-mono text-[10px] text-[#52525B] uppercase tracking-widest mb-1">
+                  <Cpu className="w-3.5 h-3.5 text-white/70" />
                   <span>Infrastructure</span>
                 </div>
                 <p className="font-display font-light text-sm text-white">
-                  Linux &amp; Windows Server AD
+                  Linux & Windows Server AD
                 </p>
               </div>
 
-              <div className="group rounded-xl bg-[#0B0B0E]/90 border border-white/[0.08] hover:border-white/[0.22] p-4 transition-colors">
-                <div className="flex items-center gap-2.5 font-mono text-[10px] text-[#A1A1AA] uppercase tracking-widest mb-2">
-                  <GlassIcon name="security-checked" className="w-6 h-6" />
-                  <span>Cloud &amp; Telemetry</span>
+              <div className="rounded-xl bg-[#0B0B0E]/90 border border-white/[0.08] p-4">
+                <div className="flex items-center gap-2 font-mono text-[10px] text-[#52525B] uppercase tracking-widest mb-1">
+                  <ShieldCheck className="w-3.5 h-3.5 text-white/70" />
+                  <span>Cloud & Telemetry</span>
                 </div>
                 <p className="font-display font-light text-sm text-white">
-                  Docker, K8s, AWS &amp; Grafana
+                  Docker, K8s, AWS & Grafana
                 </p>
               </div>
 
-              <div className="group rounded-xl bg-[#0B0B0E]/90 border border-white/[0.08] hover:border-white/[0.22] p-4 transition-colors">
-                <div className="flex items-center gap-2.5 font-mono text-[10px] text-[#A1A1AA] uppercase tracking-widest mb-2">
-                  <GlassIcon name="code" className="w-6 h-6" />
+              <div className="rounded-xl bg-[#0B0B0E]/90 border border-white/[0.08] p-4">
+                <div className="flex items-center gap-2 font-mono text-[10px] text-[#52525B] uppercase tracking-widest mb-1">
+                  <Compass className="w-3.5 h-3.5 text-white/70" />
                   <span>Application Stack</span>
                 </div>
                 <p className="font-display font-light text-sm text-white">
-                  Node.js, TypeScript &amp; React
+                  Node.js, TypeScript & React
                 </p>
               </div>
             </div>
@@ -173,3 +179,4 @@ export const PortraitSection: React.FC = () => {
     </section>
   );
 };
+

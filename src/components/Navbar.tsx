@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
-import { GlassIcon } from './GlassIcon';
+import { Terminal, ArrowUpRight, Menu, X } from 'lucide-react';
 
 interface NavbarProps {
   onOpenTerminal: () => void;
@@ -66,9 +65,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal }) => {
             type="button"
             onClick={onOpenTerminal}
             title="Open System Terminal (Ctrl + K)"
-            className="group flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.08] hover:border-white/[0.28] text-[11px] font-mono font-light text-[#A1A1AA] hover:text-white transition-all"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.08] hover:border-white/[0.28] text-[11px] font-mono font-light text-[#A1A1AA] hover:text-white transition-all"
           >
-            <GlassIcon name="console" className="w-4 h-4" />
+            <Terminal className="w-3.5 h-3.5 text-white/80" />
             <span className="hidden sm:inline">CMD</span>
             <kbd className="hidden lg:inline-block text-[10px] text-[#52525B] bg-black/50 px-1.5 py-0.5 rounded border border-white/[0.06]">
               Ctrl+K
@@ -77,10 +76,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal }) => {
 
           <a
             href="#contact"
-            className="group relative inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.08] hover:bg-white text-white hover:text-[#050507] border border-white/[0.18] hover:border-white text-xs font-light tracking-wider uppercase transition-all duration-300"
+            className="group relative inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/[0.07] hover:bg-white text-white hover:text-[#050507] border border-white/[0.16] hover:border-white text-xs font-light tracking-wider uppercase transition-all duration-300"
           >
             <span>Connect</span>
-            <GlassIcon name="external-link" className="w-4 h-4" />
+            <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
 
           {/* Mobile Hamburger */}
@@ -113,3 +112,4 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal }) => {
     </header>
   );
 };
+

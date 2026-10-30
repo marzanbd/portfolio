@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import { Activity, Check } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { GlassIcon } from './GlassIcon';
 
 interface TelemetryHUDProps {
   toastMessage: string | null;
@@ -41,10 +41,10 @@ export const TelemetryHUD: React.FC<TelemetryHUDProps> = ({ toastMessage }) => {
 
   return (
     <>
-      {/* Bottom-Left Fixed Telemetry Bar */}
+      {/* Bottom-Left Fixed Telemetry Bar (Hidden on very small screens to keep UI clean) */}
       <div className="hidden lg:flex fixed bottom-4 left-5 z-40 items-center gap-3 px-3.5 py-1.5 rounded-full bg-[#09090D]/80 backdrop-blur-md border border-white/[0.08] font-mono text-[10px] text-[#A1A1AA] pointer-events-none">
         <span className="inline-flex items-center gap-1.5 text-white">
-          <GlassIcon name="activity" className="w-3.5 h-3.5" />
+          <Activity className="w-3 h-3 text-white animate-pulse" />
           <span>SYSTEMS: NOMINAL</span>
         </span>
         <span className="text-white/20">|</span>
@@ -64,9 +64,9 @@ export const TelemetryHUD: React.FC<TelemetryHUDProps> = ({ toastMessage }) => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.95 }}
             transition={{ duration: 0.22 }}
-            className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#0B0B0E] border border-white/40 text-white shadow-[0_0_40px_rgba(255,255,255,0.28)] font-mono text-xs font-medium"
+            className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white text-[#050507] shadow-[0_0_40px_rgba(255,255,255,0.35)] font-mono text-xs font-medium"
           >
-            <GlassIcon name="checkmark" className="w-4 h-4" />
+            <Check className="w-4 h-4 stroke-[2.5]" />
             <span>[COPIED] {toastMessage}</span>
           </motion.div>
         )}
@@ -74,3 +74,4 @@ export const TelemetryHUD: React.FC<TelemetryHUDProps> = ({ toastMessage }) => {
     </>
   );
 };
+

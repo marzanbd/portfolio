@@ -1,4 +1,6 @@
 import React from 'react';
+import { Icon } from '@iconify/react';
+import { Github, Linkedin, MessageSquare, Mail } from 'lucide-react';
 
 export type GlassIconName =
   | 'server'
@@ -25,24 +27,60 @@ export type GlassIconName =
   | 'database'
   | 'activity';
 
+const ICONIFY_SOLAR_MAP: Record<
+  Exclude<GlassIconName, 'github' | 'linkedin' | 'whatsapp' | 'new-post'>,
+  string
+> = {
+  server: 'solar:server-square-bold-duotone',
+  cloud: 'solar:cloud-bolt-minimalistic-bold-duotone',
+  code: 'solar:code-square-bold-duotone',
+  layers: 'solar:layers-minimalistic-bold-duotone',
+  'graduation-cap': 'solar:square-academic-cap-bold-duotone',
+  certificate: 'solar:diploma-verified-bold-duotone',
+  compass: 'solar:compass-big-bold-duotone',
+  processor: 'solar:cpu-bolt-bold-duotone',
+  'security-checked': 'solar:shield-check-bold-duotone',
+  console: 'solar:programming-bold-duotone',
+  briefcase: 'solar:case-round-minimalistic-bold-duotone',
+  calendar: 'solar:calendar-mark-bold-duotone',
+  marker: 'solar:map-point-wave-bold-duotone',
+  copy: 'solar:copy-bold-duotone',
+  checkmark: 'solar:check-circle-bold-duotone',
+  'external-link': 'solar:arrow-right-up-linear',
+  network: 'solar:structure-bold-duotone',
+  database: 'solar:database-bold-duotone',
+  activity: 'solar:pulse-2-bold-duotone',
+};
+
 interface GlassIconProps {
   name: GlassIconName;
-  alt?: string;
   className?: string;
 }
 
 export const GlassIcon: React.FC<GlassIconProps> = ({
   name,
-  alt = '',
   className = 'w-5 h-5',
 }) => {
+  // Keep original crisp icons for GitHub, LinkedIn, WhatsApp & Email as requested
+  if (name === 'github') {
+    return <Github className={`shrink-0 ${className}`} />;
+  }
+  if (name === 'linkedin') {
+    return <Linkedin className={`shrink-0 ${className}`} />;
+  }
+  if (name === 'whatsapp') {
+    return <MessageSquare className={`shrink-0 ${className}`} />;
+  }
+  if (name === 'new-post') {
+    return <Mail className={`shrink-0 ${className}`} />;
+  }
+
+  const iconifyId = ICONIFY_SOLAR_MAP[name];
+
   return (
-    <img
-      src={`/icons/${name}-lg.png`}
-      alt={alt}
-      loading="lazy"
-      draggable={false}
-      className={`select-none object-contain transition-transform duration-300 group-hover:scale-105 ${className}`}
+    <Icon
+      icon={iconifyId}
+      className={`shrink-0 transition-transform duration-300 group-hover:scale-105 ${className}`}
     />
   );
 };
