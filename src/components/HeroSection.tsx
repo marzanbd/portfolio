@@ -33,13 +33,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           initial={{ opacity: 0, y: 12, filter: 'blur(8px)' }}
           animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
           transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-          className="inline-flex items-center gap-3 px-4 py-1.5 rounded-md bg-[#09090D]/90 border border-white/[0.1] backdrop-blur-md mb-8 shadow-[0_0_30px_rgba(0,0,0,0.6)]"
+          className="inline-flex items-center gap-2.5 px-3.5 sm:px-4 py-1.5 rounded-md bg-[#09090D]/90 border border-white/[0.1] backdrop-blur-md mb-8 shadow-[0_0_30px_rgba(0,0,0,0.6)] max-w-full"
         >
-          <span className="relative flex h-1.5 w-1.5">
+          <span className="relative flex h-1.5 w-1.5 shrink-0">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
             <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-white" />
           </span>
-          <span className="font-mono text-[10px] sm:text-[11px] font-light tracking-[0.22em] text-[#D4D4D8] uppercase">
+          <span className="font-mono text-[9px] sm:text-[10.5px] font-light tracking-[0.12em] sm:tracking-[0.2em] text-[#D4D4D8] uppercase leading-relaxed">
             {PROFILE_DATA.badgeText}
           </span>
         </motion.div>
@@ -49,7 +49,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           initial={{ opacity: 0, y: 20, filter: 'blur(14px)' }}
           animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
           transition={{ duration: 1.0, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-          className="font-display font-extralight text-3xl sm:text-5xl md:text-6xl lg:text-[4.35rem] tracking-[0.11em] sm:tracking-[0.14em] xai-metallic-text leading-[1.12] uppercase"
+          className="font-display font-extralight text-2xl sm:text-5xl md:text-6xl lg:text-[4.25rem] tracking-[0.08em] sm:tracking-[0.13em] xai-metallic-text leading-[1.14] uppercase"
         >
           {PROFILE_DATA.fullName}
         </motion.h1>

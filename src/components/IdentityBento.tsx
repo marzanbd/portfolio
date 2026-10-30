@@ -82,7 +82,7 @@ export const IdentityBento: React.FC = () => {
                 </div>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-white/[0.07] grid grid-cols-3 gap-3">
+              <div className="mt-6 pt-4 border-t border-white/[0.07] grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
                 {IDENTITY_BENTO.mindset.keyMetrics.map((metric) => (
                   <div key={metric.label}>
                     <span className="font-mono text-[9px] tracking-[0.2em] text-[#71717A] block uppercase">

@@ -90,7 +90,7 @@ export const ProjectsSection: React.FC = () => {
 
                   <div>
                     {/* Key Architectural Metrics Matrix */}
-                    <div className="grid grid-cols-2 divide-x divide-white/[0.07] border border-white/[0.08] rounded-md bg-white/[0.015] mb-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.07] border border-white/[0.08] rounded-md bg-white/[0.015] mb-4">
                       {project.metrics.map((m) => (
                         <div key={m.label} className="p-3">
                           <span className="font-mono text-[9px] tracking-[0.2em] text-[#71717A] uppercase block mb-0.5">
