@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-deep: #050507;
+  --bg-surface: #0b0b0e;
+  --bg-elevated: #121217;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(255, 255, 255, 0.30);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #050507;
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+  background-color: #050507;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* Custom Sleek Monochrome Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050507;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* xAI / Vercel Monochrome Light Rays */
+.cosmic-light-beam {
+  background: radial-gradient(
+      ellipse 55% 42% at 50% -8%,
+      rgba(255, 255, 255, 0.13) 0%,
+      rgba(255, 255, 255, 0.04) 45%,
+      transparent 80%
+    ),
+    conic-gradient(
+      from 180deg at 50% -15%,
+      transparent 40%,
+      rgba(255, 255, 255, 0.06) 48%,
+      rgba(255, 255, 255, 0.12) 50%,
+      rgba(255, 255, 255, 0.06) 52%,
+      transparent 60%
+    );
+}
+
+/* Subtle Architectural Grid Overlay */
+.cosmic-grid-overlay {
+  background-size: 64px 64px;
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 35%, transparent 100%);
+}
+
+/* Progressive Top-Blur Mask between Hero & Portrait Section */
+.progressive-top-blur {
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.65) 45%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.65) 45%, transparent 100%);
+}
+
+/* Editorial Monochrome Portrait Filter */
+.monochrome-portrait {
+  filter: grayscale(100%) contrast(1.14) brightness(0.95);
+  transition: filter 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .monochrome-portrait {
+  filter: grayscale(88%) contrast(1.18) brightness(1.03);
+}
+
+/* Planet Horizon Curve Glow for Footer */
+.planet-horizon-glow {
+  background: radial-gradient(
+    ellipse 70% 45% at 50% 100%,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(161, 161, 170, 0.05) 45%,
+    transparent 75%
+  );
+}
+
+/* SVG Data Pulse Animation */
+@keyframes pulseDash {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+.animate-data-flow {
+  stroke-dasharray: 6 18;
+  animation: pulseDash 2.4s linear infinite;
+}
+
+.animate-data-flow-slow {
+  stroke-dasharray: 4 20;
+  animation: pulseDash 3.6s linear infinite;
+}
+
