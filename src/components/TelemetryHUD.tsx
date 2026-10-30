@@ -43,9 +43,13 @@ export const TelemetryHUD: React.FC<TelemetryHUDProps> = ({ toastMessage }) => {
     <>
       {/* Bottom-Left Fixed Tactical Telemetry Bar */}
       <div className="hidden lg:flex fixed bottom-4 left-5 z-40 items-center gap-3 px-3.5 py-1.5 rounded-md bg-[#09090D]/90 backdrop-blur-md border border-white/[0.1] font-mono text-[10px] text-[#A1A1AA] pointer-events-none shadow-[0_8px_30px_rgba(0,0,0,0.8)]">
-        <span className="inline-flex items-center gap-1.5 text-white">
-          <GlassIcon name="activity" className="w-3.5 h-3.5 text-white animate-pulse" />
-          <span>SYSTEMS: NOMINAL</span>
+        <span className="inline-flex items-center gap-2 text-white">
+          <span className="relative flex h-2 w-2 shrink-0">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+          </span>
+          <GlassIcon name="activity" className="w-3.5 h-3.5 text-emerald-400" />
+          <span className="tracking-wider font-medium">SYSTEMS: NOMINAL</span>
         </span>
         <span className="text-white/20">|</span>
         <span>KHULNA // {bdTime}</span>
