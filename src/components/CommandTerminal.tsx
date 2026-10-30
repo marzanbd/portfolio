@@ -37,7 +37,7 @@ export const CommandTerminal: React.FC<CommandTerminalProps> = ({
       output: (
         <div className="text-[#A1A1AA] space-y-1">
           <p className="text-white">
-            MARZAN COSMIC SHELL v2.6.0 — KHULNA NODE [UTC+6]
+            MARZAN SYSTEM SHELL v2.6.0 — KHULNA NODE [UTC+6]
           </p>
           <p>
             Type <span className="text-white">help</span> or click a preset command below to inspect system architecture.
@@ -94,7 +94,7 @@ export const CommandTerminal: React.FC<CommandTerminalProps> = ({
           <div className="space-y-1 text-[#A1A1AA]">
             <p className="text-white font-medium">{PROFILE_DATA.fullName}</p>
             <p>{PROFILE_DATA.headline}</p>
-            <p className="text-xs text-[#52525B]">{PROFILE_DATA.coordinates}</p>
+            <p className="text-xs text-[#71717A]">{PROFILE_DATA.coordinates}</p>
             <p className="pt-1">{PROFILE_DATA.officialBio}</p>
           </div>
         );
@@ -120,7 +120,7 @@ export const CommandTerminal: React.FC<CommandTerminalProps> = ({
               <div key={proj.id}>
                 <span className="text-white">{proj.index} [{proj.category}]:</span>{' '}
                 <span>{proj.title}</span>{' '}
-                <span className="text-[#52525B]">({proj.technologies.join(', ')})</span>
+                <span className="text-[#71717A]">({proj.technologies.join(', ')})</span>
               </div>
             ))}
           </div>
@@ -209,22 +209,22 @@ export const CommandTerminal: React.FC<CommandTerminalProps> = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xl flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xl flex items-center justify-center p-4"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 14 }}
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 14 }}
+            exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.22 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl rounded-2xl bg-[#09090D] border border-white/[0.18] shadow-[0_0_90px_rgba(0,0,0,0.95)] overflow-hidden font-mono text-xs"
+            className="w-full max-w-2xl rounded-lg bg-[#09090D] border border-white/[0.18] shadow-[0_0_90px_rgba(0,0,0,0.95)] overflow-hidden font-mono text-xs"
           >
             {/* Terminal Window Header */}
             <div className="flex items-center justify-between px-4 py-3 bg-[#050507] border-b border-white/[0.08]">
-              <div className="flex items-center gap-2.5">
-                <GlassIcon name="console" className="w-4 h-4 text-white" />
-                <span className="text-white/90 tracking-wider">
-                  root@marzan-node:~ (Interactive Shell)
+              <div className="flex items-center gap-2">
+                <GlassIcon name="console" className="w-4 h-4 text-white/90" />
+                <span className="text-white/90 tracking-wider uppercase text-[11px]">
+                  root@marzan-node:~ // INTERACTIVE TELEMETRY SHELL
                 </span>
               </div>
               <button
@@ -238,8 +238,9 @@ export const CommandTerminal: React.FC<CommandTerminalProps> = ({
 
             {/* Quick Command Chips */}
             <div className="px-4 py-2.5 bg-[#0B0B0E] border-b border-white/[0.06] flex flex-wrap items-center gap-1.5">
-              <span className="text-[10px] text-[#52525B] mr-1 flex items-center gap-1">
-                PRESETS:
+              <span className="text-[10px] text-[#71717A] mr-1 flex items-center gap-1.5 uppercase tracking-wider">
+                <GlassIcon name="processor" className="w-3.5 h-3.5 text-white/75" />
+                <span>EXEC:</span>
               </span>
               {QUICK_COMMANDS.map((cmd) => (
                 <button
@@ -262,7 +263,7 @@ export const CommandTerminal: React.FC<CommandTerminalProps> = ({
                 <div key={entry.id} className="space-y-1.5 leading-relaxed">
                   {entry.command && (
                     <div className="flex items-center gap-2 text-white">
-                      <span className="text-[#52525B]">marzan@cosmic:~$</span>
+                      <span className="text-[#71717A]">marzan@sys:~$</span>
                       <span>{entry.command}</span>
                     </div>
                   )}
@@ -278,7 +279,7 @@ export const CommandTerminal: React.FC<CommandTerminalProps> = ({
               onSubmit={handleSubmit}
               className="flex items-center gap-2 px-4 py-3 bg-[#0B0B0E] border-t border-white/[0.08]"
             >
-              <span className="text-[#A1A1AA] shrink-0">marzan@cosmic:~$</span>
+              <span className="text-[#A1A1AA] shrink-0">marzan@sys:~$</span>
               <input
                 ref={inputRef}
                 type="text"

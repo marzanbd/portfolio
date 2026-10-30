@@ -41,19 +41,16 @@ export const TelemetryHUD: React.FC<TelemetryHUDProps> = ({ toastMessage }) => {
 
   return (
     <>
-      {/* Bottom-Left Fixed Telemetry Bar */}
-      <div className="hidden lg:flex fixed bottom-4 left-5 z-40 items-center gap-3 px-3.5 py-1.5 rounded-full bg-[#09090D]/80 backdrop-blur-md border border-white/[0.08] font-mono text-[10px] text-[#A1A1AA] pointer-events-none">
+      {/* Bottom-Left Fixed Tactical Telemetry Bar */}
+      <div className="hidden lg:flex fixed bottom-4 left-5 z-40 items-center gap-3 px-3.5 py-1.5 rounded-md bg-[#09090D]/90 backdrop-blur-md border border-white/[0.1] font-mono text-[10px] text-[#A1A1AA] pointer-events-none shadow-[0_8px_30px_rgba(0,0,0,0.8)]">
         <span className="inline-flex items-center gap-1.5 text-white">
-          <GlassIcon name="activity" className="w-3.5 h-3.5 text-white" />
+          <GlassIcon name="activity" className="w-3.5 h-3.5 text-white animate-pulse" />
           <span>SYSTEMS: NOMINAL</span>
         </span>
         <span className="text-white/20">|</span>
-        <span className="inline-flex items-center gap-1.5">
-          <GlassIcon name="clock" className="w-3.5 h-3.5 text-white/80" />
-          <span>KHULNA // {bdTime}</span>
-        </span>
+        <span>KHULNA // {bdTime}</span>
         <span className="text-white/20">|</span>
-        <span className="text-[#52525B]">
+        <span className="text-[#71717A]">
           XY: {coords.x.toString().padStart(4, '0')},{' '}
           {coords.y.toString().padStart(4, '0')}
         </span>
@@ -63,13 +60,13 @@ export const TelemetryHUD: React.FC<TelemetryHUDProps> = ({ toastMessage }) => {
       <AnimatePresence>
         {toastMessage && (
           <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
+            initial={{ opacity: 0, y: 16, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.95 }}
-            transition={{ duration: 0.22 }}
-            className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#0B0B0E] border border-white/40 text-white shadow-[0_0_40px_rgba(255,255,255,0.28)] font-mono text-xs font-medium"
+            exit={{ opacity: 0, y: 12, scale: 0.96 }}
+            transition={{ duration: 0.2 }}
+            className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-2.5 rounded-md bg-white text-[#050507] shadow-[0_0_40px_rgba(255,255,255,0.35)] font-mono text-xs font-medium"
           >
-            <GlassIcon name="checkmark" className="w-4 h-4 text-white" />
+            <GlassIcon name="checkmark" className="w-4 h-4 text-[#050507]" />
             <span>[COPIED] {toastMessage}</span>
           </motion.div>
         )}

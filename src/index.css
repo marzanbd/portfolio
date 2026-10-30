@@ -4,10 +4,10 @@
 
 :root {
   --bg-deep: #050507;
-  --bg-surface: #0b0b0e;
-  --bg-elevated: #121217;
+  --bg-surface: #09090d;
+  --bg-elevated: #101016;
   --border-hairline: rgba(255, 255, 255, 0.08);
-  --border-glow: rgba(255, 255, 255, 0.30);
+  --border-glow: rgba(255, 255, 255, 0.28);
 }
 
 * {
@@ -25,11 +25,12 @@ body {
   background-color: #050507;
   color: #ffffff;
   overflow-x: hidden;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
 }
 
 /* Custom Sleek Monochrome Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 5px;
 }
 
 ::-webkit-scrollbar-track {
@@ -45,31 +46,44 @@ body {
   background: rgba(255, 255, 255, 0.35);
 }
 
+/* xAI Anodized Metallic Silver-to-White Text Gradient */
+.xai-metallic-text {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f4f4f5 52%,
+    #a1a1aa 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
 /* xAI / Vercel Monochrome Light Rays */
 .cosmic-light-beam {
   background: radial-gradient(
-      ellipse 55% 42% at 50% -8%,
-      rgba(255, 255, 255, 0.13) 0%,
-      rgba(255, 255, 255, 0.04) 45%,
+      ellipse 52% 40% at 50% -6%,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(255, 255, 255, 0.04) 48%,
       transparent 80%
     ),
     conic-gradient(
-      from 180deg at 50% -15%,
-      transparent 40%,
-      rgba(255, 255, 255, 0.06) 48%,
-      rgba(255, 255, 255, 0.12) 50%,
-      rgba(255, 255, 255, 0.06) 52%,
-      transparent 60%
+      from 180deg at 50% -12%,
+      transparent 41%,
+      rgba(255, 255, 255, 0.05) 47%,
+      rgba(255, 255, 255, 0.13) 50%,
+      rgba(255, 255, 255, 0.05) 53%,
+      transparent 59%
     );
 }
 
-/* Subtle Architectural Grid Overlay */
+/* Precision Vercel / SpaceX Blueprint Grid Overlay */
 .cosmic-grid-overlay {
-  background-size: 64px 64px;
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 35%, transparent 100%);
+  background-size: 56px 56px;
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse 80% 65% at 50% 35%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 35%, #000 30%, transparent 100%);
 }
 
 /* Progressive Top-Blur Mask between Hero & Portrait Section */
@@ -82,20 +96,20 @@ body {
 
 /* Editorial Monochrome Portrait Filter */
 .monochrome-portrait {
-  filter: grayscale(100%) contrast(1.14) brightness(0.95);
+  filter: grayscale(100%) contrast(1.15) brightness(0.95);
   transition: filter 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .group:hover .monochrome-portrait {
-  filter: grayscale(88%) contrast(1.18) brightness(1.03);
+  filter: grayscale(85%) contrast(1.18) brightness(1.03);
 }
 
-/* Planet Horizon Curve Glow for Footer */
+/* SpaceX Planetary Eclipse Horizon Glow for Footer */
 .planet-horizon-glow {
   background: radial-gradient(
-    ellipse 70% 45% at 50% 100%,
-    rgba(255, 255, 255, 0.14) 0%,
-    rgba(161, 161, 170, 0.05) 45%,
+    ellipse 68% 42% at 50% 100%,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(161, 161, 170, 0.05) 42%,
     transparent 75%
   );
 }
@@ -109,11 +123,10 @@ body {
 
 .animate-data-flow {
   stroke-dasharray: 6 18;
-  animation: pulseDash 2.4s linear infinite;
+  animation: pulseDash 2.2s linear infinite;
 }
 
 .animate-data-flow-slow {
   stroke-dasharray: 4 20;
-  animation: pulseDash 3.6s linear infinite;
+  animation: pulseDash 3.4s linear infinite;
 }
-

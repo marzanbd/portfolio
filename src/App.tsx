@@ -41,7 +41,13 @@ export const App: React.FC = () => {
       {/* Global Interactive Starfield & Shooting Star Canvas */}
       <StarfieldCanvas />
 
-      {/* [SECTION 01] Floating Glassmorphic Navbar */}
+      {/* Subtle Vercel / xAI Structural Vertical Frame Lines (Desktop) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-[1280px] border-x border-white/[0.04] z-0 hidden xl:block"
+      />
+
+      {/* [SECTION 01] Floating Tactical Glass Navbar */}
       <Navbar onOpenTerminal={() => setTerminalOpen(true)} />
 
       {/* Main Content Flow */}
@@ -88,4 +94,3 @@ export const App: React.FC = () => {
 };
 
 export default App;
-
