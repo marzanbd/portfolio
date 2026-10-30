@@ -25,7 +25,8 @@ export type GlassIconName =
   | 'external-link'
   | 'network'
   | 'database'
-  | 'activity';
+  | 'activity'
+  | 'arrow-right';
 
 const ICONIFY_SOLAR_MAP: Record<
   Exclude<GlassIconName, 'github' | 'linkedin' | 'whatsapp' | 'new-post'>,
@@ -50,6 +51,7 @@ const ICONIFY_SOLAR_MAP: Record<
   network: 'solar:structure-bold-duotone',
   database: 'solar:database-bold-duotone',
   activity: 'solar:pulse-2-bold-duotone',
+  'arrow-right': 'solar:arrow-right-linear',
 };
 
 interface GlassIconProps {

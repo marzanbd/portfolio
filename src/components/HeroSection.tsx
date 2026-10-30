@@ -100,7 +100,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-md bg-white text-[#050507] font-mono font-medium text-xs tracking-[0.14em] uppercase transition-all duration-300 hover:bg-white/90 hover:shadow-[0_0_30px_rgba(255,255,255,0.25)]"
           >
             <span>Explore Architecture</span>
-            <GlassIcon name="layers" className="w-4 h-4 text-[#050507]" />
+            <GlassIcon
+              name="arrow-right"
+              className="w-4 h-4 text-[#050507] transition-transform duration-300 group-hover:translate-x-1"
+            />
           </a>
 
           <button
