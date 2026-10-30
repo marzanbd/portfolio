@@ -1,14 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import {
-  ArrowDownRight,
-  Terminal,
-  Github,
-  Linkedin,
-  MessageSquare,
-  Mail,
-  Copy,
-} from 'lucide-react';
+import { GlassIcon } from './GlassIcon';
 import { PROFILE_DATA } from '../data/portfolioData';
 
 interface HeroSectionProps {
@@ -87,8 +79,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             href="#projects"
             className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-white text-[#050507] font-sans font-medium text-xs sm:text-sm tracking-wider uppercase transition-all duration-300 hover:bg-white/90 hover:shadow-[0_0_35px_rgba(255,255,255,0.28)]"
           >
-            <span>Explore Architecture & Work</span>
-            <ArrowDownRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+            <span>Explore Architecture &amp; Work</span>
+            <GlassIcon name="layers" className="w-5 h-5" />
           </a>
 
           <button
@@ -96,7 +88,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             onClick={onOpenTerminal}
             className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#0B0B0E]/90 hover:bg-white/[0.08] text-white border border-white/[0.15] hover:border-white/[0.38] font-mono font-light text-xs sm:text-sm tracking-wider uppercase transition-all duration-300"
           >
-            <Terminal className="w-4 h-4 text-[#A1A1AA] group-hover:text-white transition-colors" />
+            <GlassIcon name="console" className="w-5 h-5" />
             <span>System Terminal</span>
             <span className="text-[10px] text-[#52525B] group-hover:text-[#A1A1AA] border border-white/10 rounded px-1.5 py-0.5">
               Ctrl+K
@@ -104,20 +96,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </button>
         </motion.div>
 
-        {/* Direct Social & One-Click Connect Bar */}
+        {/* Direct Social & One-Click Connect Bar with Icons8 Liquid Glass Icons */}
         <motion.div
           initial={{ opacity: 0, y: 14, filter: 'blur(8px)' }}
           animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
           transition={{ duration: 0.9, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-12 pt-6 border-t border-white/[0.08] flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs font-mono font-light text-[#A1A1AA]"
+          className="mt-12 pt-6 border-t border-white/[0.08] flex flex-wrap items-center justify-center gap-3 sm:gap-5 text-xs font-mono font-light text-[#A1A1AA]"
         >
           <a
             href={PROFILE_DATA.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full hover:bg-white/[0.05] hover:text-white transition-all"
+            className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-full hover:bg-white/[0.05] hover:text-white transition-all"
           >
-            <Github className="w-3.5 h-3.5 text-white/80" />
+            <GlassIcon name="github" className="w-5 h-5" />
             <span>GitHub</span>
           </a>
 
@@ -127,9 +119,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             href={PROFILE_DATA.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full hover:bg-white/[0.05] hover:text-white transition-all"
+            className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-full hover:bg-white/[0.05] hover:text-white transition-all"
           >
-            <Linkedin className="w-3.5 h-3.5 text-white/80" />
+            <GlassIcon name="linkedin" className="w-5 h-5" />
             <span>LinkedIn</span>
           </a>
 
@@ -139,9 +131,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             href={PROFILE_DATA.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full hover:bg-white/[0.05] hover:text-white transition-all"
+            className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-full hover:bg-white/[0.05] hover:text-white transition-all"
           >
-            <MessageSquare className="w-3.5 h-3.5 text-white/80" />
+            <GlassIcon name="whatsapp" className="w-5 h-5" />
             <span>WhatsApp ({PROFILE_DATA.phone})</span>
           </a>
 
@@ -150,12 +142,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <button
             type="button"
             onClick={() => onCopyText(PROFILE_DATA.email, 'Email Address')}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full hover:bg-white/[0.05] hover:text-white transition-all"
+            className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-full hover:bg-white/[0.05] hover:text-white transition-all"
             title="Click to copy email"
           >
-            <Mail className="w-3.5 h-3.5 text-white/80" />
+            <GlassIcon name="new-post" className="w-5 h-5" />
             <span>{PROFILE_DATA.email}</span>
-            <Copy className="w-3 h-3 text-[#52525B]" />
+            <GlassIcon name="copy" className="w-4 h-4 opacity-70 group-hover:opacity-100" />
           </button>
         </motion.div>
       </div>
@@ -183,4 +175,3 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     </section>
   );
 };
-

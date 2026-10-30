@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Layers, GraduationCap, Award, CheckCircle2 } from 'lucide-react';
 import { SpotlightCard } from './SpotlightCard';
+import { GlassIcon } from './GlassIcon';
 import { IDENTITY_BENTO } from '../data/portfolioData';
 
 export const IdentityBento: React.FC = () => {
@@ -18,10 +18,10 @@ export const IdentityBento: React.FC = () => {
         >
           <div>
             <span className="font-mono text-[11px] tracking-[0.26em] text-[#52525B] uppercase block mb-2">
-              [ SECTION 04 // ENGINEERING IDENTITY & CREDENTIALS ]
+              [ SECTION 04 // ENGINEERING IDENTITY &amp; CREDENTIALS ]
             </span>
             <h2 className="font-display font-extralight text-3xl sm:text-4xl tracking-[0.1em] uppercase text-white">
-              Architecture Mindset & Foundation
+              Architecture Mindset &amp; Foundation
             </h2>
           </div>
           <p className="font-mono text-xs text-[#A1A1AA] max-w-md font-light">
@@ -31,7 +31,7 @@ export const IdentityBento: React.FC = () => {
 
         {/* 3 Animated Bento Grid Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Card 1: Engineering Mindset (Spans 12 on mobile, 7 on desktop) */}
+          {/* Card 1: Engineering Mindset */}
           <motion.div
             initial={{ opacity: 0, y: 20, filter: 'blur(10px)' }}
             whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
@@ -45,7 +45,9 @@ export const IdentityBento: React.FC = () => {
                   <span className="font-mono text-[11px] tracking-[0.2em] text-[#A1A1AA] uppercase">
                     {IDENTITY_BENTO.mindset.tag}
                   </span>
-                  <Layers className="w-5 h-5 text-white/70" />
+                  <div className="p-2 rounded-2xl bg-white/[0.03] border border-white/[0.08]">
+                    <GlassIcon name="layers" className="w-8 h-8" />
+                  </div>
                 </div>
 
                 <h3 className="font-display font-light text-2xl sm:text-3xl text-white tracking-wide mb-4">
@@ -72,7 +74,7 @@ export const IdentityBento: React.FC = () => {
             </SpotlightCard>
           </motion.div>
 
-          {/* Card 2: Academic Foundation (Spans 5 on desktop) */}
+          {/* Card 2: Academic Foundation */}
           <motion.div
             initial={{ opacity: 0, y: 20, filter: 'blur(10px)' }}
             whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
@@ -86,7 +88,9 @@ export const IdentityBento: React.FC = () => {
                   <span className="font-mono text-[11px] tracking-[0.2em] text-[#A1A1AA] uppercase">
                     {IDENTITY_BENTO.education.tag}
                   </span>
-                  <GraduationCap className="w-5 h-5 text-white/70" />
+                  <div className="p-2 rounded-2xl bg-white/[0.03] border border-white/[0.08]">
+                    <GlassIcon name="graduation-cap" className="w-8 h-8" />
+                  </div>
                 </div>
 
                 <h3 className="font-display font-light text-xl sm:text-2xl text-white tracking-wide">
@@ -116,7 +120,7 @@ export const IdentityBento: React.FC = () => {
             </SpotlightCard>
           </motion.div>
 
-          {/* Card 3: Verified Certifications (Full width bottom bento card) */}
+          {/* Card 3: Verified Certifications */}
           <motion.div
             initial={{ opacity: 0, y: 20, filter: 'blur(10px)' }}
             whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
@@ -129,7 +133,9 @@ export const IdentityBento: React.FC = () => {
                 <span className="font-mono text-[11px] tracking-[0.2em] text-[#A1A1AA] uppercase">
                   {IDENTITY_BENTO.certifications.tag}
                 </span>
-                <Award className="w-5 h-5 text-white/70" />
+                <div className="p-2 rounded-2xl bg-white/[0.03] border border-white/[0.08]">
+                  <GlassIcon name="certificate" className="w-8 h-8" />
+                </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -143,8 +149,8 @@ export const IdentityBento: React.FC = () => {
                         <span className="font-mono text-[10px] tracking-[0.2em] uppercase px-2.5 py-0.5 rounded bg-white/[0.06] text-white">
                           {cert.issuer}
                         </span>
-                        <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[#A1A1AA]">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-white" />
+                        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-[#A1A1AA]">
+                          <GlassIcon name="security-checked" className="w-4 h-4" />
                           {cert.code}
                         </span>
                       </div>
@@ -165,4 +171,3 @@ export const IdentityBento: React.FC = () => {
     </section>
   );
 };
-

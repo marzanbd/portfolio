@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "icons": {
+    "pack": "liquid-glass",
+    "sizes": [20, 24, 32, 48],
+    "color": "monochrome-glass",
+    "items": {
+      "server": { "id": "TxbvOG9IZePh", "commonName": "server" },
+      "cloud": { "id": "HMaNEjl23oDn", "commonName": "cloud-development" },
+      "code": { "id": "CaDHTq3bTEI9", "commonName": "code" },
+      "layers": { "id": "Ipj1zfqPRar1", "commonName": "layers" },
+      "graduation-cap": { "id": "2T2lDRLUtP8g", "commonName": "graduation-cap" },
+      "certificate": { "id": "bTto4P116dOd", "commonName": "certificate" },
+      "compass": { "id": "KJEnlVBql33z", "commonName": "compass" },
+      "processor": { "id": "nmpUIIdvNzI8", "commonName": "processor" },
+      "security-checked": { "id": "AOGBSpZ0hvOb", "commonName": "security-checked" },
+      "console": { "id": "XMDXhehSPREO", "commonName": "console" },
+      "briefcase": { "id": "pKq5yp4WmXN0", "commonName": "briefcase" },
+      "calendar": { "id": "ZH1JWehKJFAC", "commonName": "calendar" },
+      "marker": { "id": "s0vJQMKvmaAl", "commonName": "marker" },
+      "github": { "id": "vjqZo0sZlesU", "commonName": "github" },
+      "linkedin": { "id": "ZyMOv5S0hHtV", "commonName": "linkedin" },
+      "whatsapp": { "id": "ce4KW2ncwzDf", "commonName": "whatsapp" },
+      "new-post": { "id": "5lr6xIUAwiha", "commonName": "new-post" },
+      "copy": { "id": "KRskJxjVf0BS", "commonName": "copy" },
+      "checkmark": { "id": "2WnpVEXfzAbC", "commonName": "checkmark" },
+      "external-link": { "id": "QYd5yJnmjVdK", "commonName": "external-link" },
+      "network": { "id": "KWCzuAGEPIVJ", "commonName": "network" },
+      "database": { "id": "87bMYCFypMXe", "commonName": "database" },
+      "activity": { "id": "qjJFaJsfpFEH", "commonName": "activity" }
+    }
+  },
+  "tokens": {
+    "iconColor": "--foreground",
+    "accent": "--border-glow",
+    "radius": "--radius"
+  }
+}

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Terminal, X, CornerDownLeft, Sparkles } from 'lucide-react';
+import { X, CornerDownLeft } from 'lucide-react';
+import { GlassIcon } from './GlassIcon';
 import { PROFILE_DATA, SELECTED_PROJECTS, EXPERTISE_PILLARS } from '../data/portfolioData';
 
 interface CommandTerminalProps {
@@ -78,11 +79,11 @@ export const CommandTerminal: React.FC<CommandTerminalProps> = ({
         response = (
           <div className="space-y-1 text-[#A1A1AA]">
             <p className="text-white">AVAILABLE TELEMETRY COMMANDS:</p>
-            <p>  whoami        — Display engineer profile & location</p>
+            <p>  whoami        — Display engineer profile &amp; location</p>
             <p>  skills        — List the 3 Core Engineering Pillars</p>
             <p>  projects      — Inspect the 4 Directed Architecture Projects</p>
-            <p>  ping marzan   — Test node latency & operational readiness</p>
-            <p>  contact       — Show direct WhatsApp, Email, GitHub & LinkedIn</p>
+            <p>  ping marzan   — Test node latency &amp; operational readiness</p>
+            <p>  contact       — Show direct WhatsApp, Email, GitHub &amp; LinkedIn</p>
             <p>  clear         — Clear terminal buffer</p>
           </div>
         );
@@ -220,8 +221,8 @@ export const CommandTerminal: React.FC<CommandTerminalProps> = ({
           >
             {/* Terminal Window Header */}
             <div className="flex items-center justify-between px-4 py-3 bg-[#050507] border-b border-white/[0.08]">
-              <div className="flex items-center gap-2">
-                <Terminal className="w-3.5 h-3.5 text-white" />
+              <div className="flex items-center gap-2.5">
+                <GlassIcon name="console" className="w-4 h-4" />
                 <span className="text-white/90 tracking-wider">
                   root@marzan-node:~ (Interactive Shell)
                 </span>
@@ -238,7 +239,7 @@ export const CommandTerminal: React.FC<CommandTerminalProps> = ({
             {/* Quick Command Chips */}
             <div className="px-4 py-2.5 bg-[#0B0B0E] border-b border-white/[0.06] flex flex-wrap items-center gap-1.5">
               <span className="text-[10px] text-[#52525B] mr-1 flex items-center gap-1">
-                <Sparkles className="w-3 h-3" /> PRESETS:
+                PRESETS:
               </span>
               {QUICK_COMMANDS.map((cmd) => (
                 <button
@@ -300,4 +301,3 @@ export const CommandTerminal: React.FC<CommandTerminalProps> = ({
     </AnimatePresence>
   );
 };
-
