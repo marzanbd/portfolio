@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { Briefcase, MapPin, Calendar } from 'lucide-react';
 import { SpotlightCard } from './SpotlightCard';
+import { GlassIcon } from './GlassIcon';
 import { EXPERIENCE_TIMELINE } from '../data/portfolioData';
 
 export const ExperienceTimeline: React.FC = () => {
@@ -78,9 +78,12 @@ export const ExperienceTimeline: React.FC = () => {
                         <span className="font-mono text-[10px] tracking-[0.22em] text-white/80 uppercase px-2.5 py-0.5 rounded bg-white/[0.06] border border-white/[0.08]">
                           {item.index} // {item.tag}
                         </span>
-                        <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#A1A1AA]">
-                          <Calendar className="w-3.5 h-3.5 text-white/60" />
-                          {item.period}
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/[0.03] border border-white/[0.07] font-mono text-xs text-white/90">
+                          <GlassIcon
+                            name={idx === 0 ? 'calendar' : 'clock'}
+                            className="w-4 h-4 text-white"
+                          />
+                          <span>{item.period}</span>
                         </span>
                       </div>
 
@@ -88,15 +91,15 @@ export const ExperienceTimeline: React.FC = () => {
                         {item.role}
                       </h3>
 
-                      <div className="mt-1 flex flex-wrap items-center gap-3 text-xs font-mono text-[#A1A1AA]">
+                      <div className="mt-2 flex flex-wrap items-center gap-3 text-xs font-mono text-[#A1A1AA]">
                         <span className="inline-flex items-center gap-1.5 text-white/90">
-                          <Briefcase className="w-3.5 h-3.5" />
-                          {item.company}
+                          <GlassIcon name="briefcase" className="w-4 h-4 text-white" />
+                          <span>{item.company}</span>
                         </span>
-                        <span>•</span>
-                        <span className="inline-flex items-center gap-1">
-                          <MapPin className="w-3.5 h-3.5" />
-                          {item.location}
+                        <span className="text-white/25">•</span>
+                        <span className="inline-flex items-center gap-1.5 text-[#A1A1AA]">
+                          <GlassIcon name="marker" className="w-4 h-4 text-white/85" />
+                          <span>{item.location}</span>
                         </span>
                       </div>
 
@@ -133,4 +136,3 @@ export const ExperienceTimeline: React.FC = () => {
     </section>
   );
 };
-

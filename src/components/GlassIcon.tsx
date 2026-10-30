@@ -15,6 +15,7 @@ export type GlassIconName =
   | 'console'
   | 'briefcase'
   | 'calendar'
+  | 'clock'
   | 'marker'
   | 'github'
   | 'linkedin'
@@ -41,8 +42,9 @@ const ICONIFY_SOLAR_MAP: Record<
   processor: 'solar:cpu-bolt-bold-duotone',
   'security-checked': 'solar:shield-check-bold-duotone',
   console: 'solar:programming-bold-duotone',
-  briefcase: 'solar:case-round-minimalistic-bold-duotone',
-  calendar: 'solar:calendar-mark-bold-duotone',
+  briefcase: 'solar:buildings-2-bold-duotone',
+  calendar: 'solar:calendar-date-bold-duotone',
+  clock: 'solar:clock-circle-bold-duotone',
   marker: 'solar:map-point-wave-bold-duotone',
   copy: 'solar:copy-bold-duotone',
   checkmark: 'solar:check-circle-bold-duotone',
