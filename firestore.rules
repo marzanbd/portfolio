@@ -58,7 +58,8 @@ service cloud.firestore {
          'email_verified' in request.auth.token &&
          request.auth.token.email_verified == true &&
          (request.auth.token.email == 'marzan.dev.bd@gmail.com' ||
-          request.auth.token.email == 'marjanabdullah23@gmail.com'))
+          request.auth.token.email == 'marjanabdullah23@gmail.com' ||
+          request.auth.token.email == 'johnsmith68268@gmail.com'))
       );
     }
 
