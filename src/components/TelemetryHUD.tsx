@@ -7,24 +7,42 @@ interface TelemetryHUDProps {
 }
 
 export const TelemetryHUD: React.FC<TelemetryHUDProps> = ({ toastMessage }) => {
-  const [bdTime, setBdTime] = useState<string>('');
+  const [deviceTime, setDeviceTime] = useState<string>('');
   const [coords, setCoords] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
     const updateClock = () => {
       try {
-        const formatter = new Intl.DateTimeFormat('en-GB', {
-          timeZone: 'Asia/Dhaka',
+        const now = new Date();
+        // Format 24-hour HH:MM:SS from the user's device clock
+        const timeStr = now.toLocaleTimeString('en-GB', {
           hour: '2-digit',
           minute: '2-digit',
           second: '2-digit',
           hour12: false,
         });
-        setBdTime(`${formatter.format(new Date())} UTC+6`);
+
+        // Detect device IANA timezone (e.g. "Asia/Dhaka" -> "ASIA/DHAKA")
+        const resolvedTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'LOCAL';
+        const tzLabel = resolvedTz.replace(/_/g, ' ').toUpperCase();
+
+        // Compute exact device UTC offset (e.g. UTC+6, UTC-5, UTC+5:30)
+        const offsetMinutes = -now.getTimezoneOffset();
+        const sign = offsetMinutes >= 0 ? '+' : '-';
+        const absMins = Math.abs(offsetMinutes);
+        const hrs = Math.floor(absMins / 60);
+        const mins = absMins % 60;
+        const utcOffset =
+          mins > 0
+            ? `UTC${sign}${hrs}:${mins.toString().padStart(2, '0')}`
+            : `UTC${sign}${hrs}`;
+
+        setDeviceTime(`${tzLabel} // ${timeStr} ${utcOffset}`);
       } catch {
-        setBdTime('UTC+6');
+        setDeviceTime('LOCAL // UTC');
       }
     };
+
     updateClock();
     const timer = window.setInterval(updateClock, 1000);
 
@@ -46,13 +64,12 @@ export const TelemetryHUD: React.FC<TelemetryHUDProps> = ({ toastMessage }) => {
         <span className="inline-flex items-center gap-2 text-white">
           <span className="relative flex h-2 w-2 shrink-0">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
           </span>
-          <GlassIcon name="activity" className="w-3.5 h-3.5 text-emerald-400" />
           <span className="tracking-wider font-medium">SYSTEMS: NOMINAL</span>
         </span>
         <span className="text-white/20">|</span>
-        <span>KHULNA // {bdTime}</span>
+        <span>{deviceTime}</span>
         <span className="text-white/20">|</span>
         <span className="text-[#71717A]">
           XY: {coords.x.toString().padStart(4, '0')},{' '}
