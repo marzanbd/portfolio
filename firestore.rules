@@ -1,0 +1,134 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// This security rules file assumes the following data structures:
+//
+// Collection: inquiries
+// Document ID: {inquiryId} (auto-generated via addDoc)
+// Fields:
+//   - name: string (required, 1 to 100 chars, non-empty after trim, immutable) - Sender's full name
+//   - email: string (required, 5 to 150 chars, valid email format, immutable) - Sender's contact email address (PII)
+//   - message: string (required, 1 to 2000 chars, non-empty after trim, immutable) - Inquiry message body
+//   - createdAt: timestamp (required, must equal request.time via serverTimestamp(), immutable) - Submission timestamp
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if user owns the resource (for user-owned documents)
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Check if user is owner based on document's uid field
+    function isDocOwner() {
+      return isAuthenticated() && request.auth.uid == resource.data.uid;
+    }
+
+    // Verify UID hasn't been tampered with on create
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == request.auth.uid;
+    }
+
+    // Ensure uid field is not modified on update
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == resource.data.uid;
+    }
+
+    // Check if the authenticated user is the verified portfolio owner/admin
+    function isAdmin() {
+      return isAuthenticated() && (
+        ('admin' in request.auth.token && request.auth.token.admin == true) ||
+        ('email' in request.auth.token &&
+         'email_verified' in request.auth.token &&
+         request.auth.token.email_verified == true &&
+         (request.auth.token.email == 'marzan.dev.bd@gmail.com' ||
+          request.auth.token.email == 'marjanabdullah23@gmail.com'))
+      );
+    }
+
+    // Validate required fields exist
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate that the document contains only the allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate string type and length bounds
+    function validStringLength(field, minLen, maxLen) {
+      return request.resource.data[field] is string &&
+        request.resource.data[field].size() >= minLen &&
+        request.resource.data[field].size() <= maxLen;
+    }
+
+    // Validate email format
+    function isValidEmail(email) {
+      return email is string &&
+        email.size() >= 5 &&
+        email.size() <= 150 &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    // Validate that immutable fields are not modified on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    // Validate contact inquiry payload schema, types, sizes, and server timestamp
+    function isValidInquiry(data) {
+      let allowedFields = ['name', 'email', 'message', 'createdAt'];
+      return hasRequiredFields(allowedFields) &&
+        hasOnlyAllowedFields(allowedFields) &&
+        validStringLength('name', 1, 100) &&
+        data.name.trim().size() >= 1 &&
+        validStringLength('email', 5, 150) &&
+        isValidEmail(data.email) &&
+        validStringLength('message', 1, 2000) &&
+        data.message.trim().size() >= 1 &&
+        data.createdAt is timestamp &&
+        data.createdAt == request.time;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /inquiries/{inquiryId} {
+      // Public visitors or authenticated users may submit an inquiry if it strictly passes validation
+      allow create: if isValidInquiry(request.resource.data);
+
+      // Strictly restrict reading (get, list) and deleting inquiries (contains PII) to the verified portfolio owner/admin
+      allow get, list, delete: if isAdmin();
+
+      // Inquiries are immutable once submitted; disallow all updates to prevent tampering or Update Bypass
+      allow update: if false;
+    }
+
+    // Default deny all reads and writes to any other collection or document path
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
