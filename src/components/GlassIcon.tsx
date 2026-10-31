@@ -1,6 +1,6 @@
 import React from 'react';
 import { Icon } from '@iconify/react';
-import { Github, Linkedin, MessageSquare, Mail, Activity } from 'lucide-react';
+import { Github, Linkedin, MessageSquare, Mail } from 'lucide-react';
 
 export type GlassIconName =
   | 'server'
@@ -29,7 +29,7 @@ export type GlassIconName =
   | 'arrow-right';
 
 const ICONIFY_SOLAR_MAP: Record<
-  Exclude<GlassIconName, 'github' | 'linkedin' | 'whatsapp' | 'new-post' | 'activity'>,
+  Exclude<GlassIconName, 'github' | 'linkedin' | 'whatsapp' | 'new-post'>,
   string
 > = {
   server: 'solar:server-square-bold-duotone',
@@ -50,6 +50,7 @@ const ICONIFY_SOLAR_MAP: Record<
   'external-link': 'solar:arrow-right-up-linear',
   network: 'solar:structure-bold-duotone',
   database: 'solar:database-bold-duotone',
+  activity: 'solar:pulse-2-bold-duotone',
   'arrow-right': 'solar:arrow-right-linear',
 };
 
@@ -62,7 +63,7 @@ export const GlassIcon: React.FC<GlassIconProps> = ({
   name,
   className = 'w-5 h-5',
 }) => {
-  // Keep original crisp vector icons for GitHub, LinkedIn, WhatsApp, Email & Telemetry Activity
+  // Keep original crisp icons for GitHub, LinkedIn, WhatsApp & Email as requested
   if (name === 'github') {
     return <Github className={`shrink-0 ${className}`} />;
   }
@@ -74,9 +75,6 @@ export const GlassIcon: React.FC<GlassIconProps> = ({
   }
   if (name === 'new-post') {
     return <Mail className={`shrink-0 ${className}`} />;
-  }
-  if (name === 'activity') {
-    return <Activity className={`shrink-0 ${className}`} strokeWidth={2.2} />;
   }
 
   const iconifyId = ICONIFY_SOLAR_MAP[name];
