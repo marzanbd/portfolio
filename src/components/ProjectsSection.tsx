@@ -1,234 +1,309 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
-import { SpotlightCard } from './SpotlightCard';
 import { ArchitectureDiagram } from './ArchitectureDiagram';
 import { GlassIcon } from './GlassIcon';
 import { SELECTED_PROJECTS, PROFILE_DATA } from '../data/portfolioData';
 import { ProjectItem } from '../types';
 
+const SHORT_LABELS: Record<string, string> = {
+  'proj-01': 'Multi-OS Server Lab',
+  'proj-02': 'Container Telemetry',
+  'proj-03': 'Pran Sanctuary',
+  'proj-04': 'MA Trading API',
+};
+
 export const ProjectsSection: React.FC = () => {
+  const [selectedId, setSelectedId] = useState<string>(SELECTED_PROJECTS[0].id);
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
 
+  const currentProject =
+    SELECTED_PROJECTS.find((p) => p.id === selectedId) || SELECTED_PROJECTS[0];
+
+  useEffect(() => {
+    if (!activeProject) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveProject(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [activeProject]);
+
+  const handleTabKeyDown = (e: React.KeyboardEvent, idx: number) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      const next = SELECTED_PROJECTS[(idx + 1) % SELECTED_PROJECTS.length];
+      setSelectedId(next.id);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const prev =
+        SELECTED_PROJECTS[
+          (idx - 1 + SELECTED_PROJECTS.length) % SELECTED_PROJECTS.length
+        ];
+      setSelectedId(prev.id);
+    }
+  };
+
   return (
-    <section id="projects" className="relative py-20 sm:py-24 px-4 sm:px-6">
-      <div className="max-w-6xl mx-auto">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 16, filter: 'blur(8px)' }}
-          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.75 }}
-          className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/[0.08] pb-5"
-        >
-          <div>
-            <div className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.24em] text-[#71717A] uppercase mb-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-white/70" />
-              <span>[ 07 // SELECTED PROJECTS &amp; INFRASTRUCTURE LABS ]</span>
-            </div>
-            <h2 className="font-display font-light text-2xl sm:text-3xl md:text-4xl tracking-[0.06em] uppercase xai-metallic-text">
-              Directed System Architectures
-            </h2>
+    <section
+      id="projects"
+      className="section-band border-t border-rule bg-paper"
+    >
+      <div className="container">
+        {/* Split Head Block: h2 on cols 1-6, lead on cols 7-12 */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end mb-12">
+          <div className="lg:col-span-6">
+            <h2 className="text-ink">Directed system architectures</h2>
           </div>
-          <p className="font-mono text-[11px] text-[#71717A] max-w-md font-light leading-relaxed">
-            Interactive monochrome system topology blueprints across enterprise server labs, container telemetry, and full-stack platforms.
-          </p>
-        </motion.div>
+          <div className="lg:col-span-6">
+            <p className="lead text-ink-2">
+              Enterprise server labs, container telemetry pipelines, and production web platforms opened as inspectable system blueprints.
+            </p>
+          </div>
+        </div>
 
-        {/* 2x2 Project Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {SELECTED_PROJECTS.map((project, idx) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 20, filter: 'blur(10px)' }}
-              whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.8, delay: idx * 0.08 }}
-            >
-              <SpotlightCard className="p-0 h-full flex flex-col justify-between overflow-hidden">
-                {/* Top Tactical Telemetry Header */}
-                <div className="px-5 sm:px-6 py-3 bg-white/[0.02] border-b border-white/[0.07] flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-[10px] tracking-[0.22em] text-white uppercase px-2 py-0.5 rounded bg-white/[0.06] border border-white/[0.1]">
-                      SYS_{project.index}
-                    </span>
-                    <span className="font-mono text-[10px] tracking-[0.18em] text-[#A1A1AA] uppercase">
-                      // {project.category}
-                    </span>
-                  </div>
+        {/* Interactive Vantage Switcher Tabs */}
+        <div
+          role="tablist"
+          aria-label="Selected system architectures"
+          className="flex items-center gap-2 overflow-x-auto pb-4 border-b border-rule mb-10"
+        >
+          {SELECTED_PROJECTS.map((project, idx) => {
+            const isSelected = project.id === currentProject.id;
+            return (
+              <button
+                key={project.id}
+                id={`tab-${project.id}`}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                aria-controls={`panel-${project.id}`}
+                tabIndex={isSelected ? 0 : -1}
+                onClick={() => setSelectedId(project.id)}
+                onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                className={`min-h-[44px] px-4 py-2 rounded-card text-sm whitespace-nowrap transition-colors cursor-pointer border ${
+                  isSelected
+                    ? 'bg-paper-2 text-ink border-accent font-normal'
+                    : 'bg-transparent text-ink-2 border-rule hover:bg-paper-2 hover:text-ink font-light'
+                }`}
+              >
+                <span className="num text-muted mr-2">0{idx + 1}</span>
+                <span>{SHORT_LABELS[project.id] || project.title}</span>
+              </button>
+            );
+          })}
+        </div>
 
-                  <button
-                    type="button"
-                    onClick={() => setActiveProject(project)}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.09] hover:border-white/[0.28] font-mono text-[10px] tracking-wider uppercase text-[#A1A1AA] hover:text-white transition-all"
-                    title="Inspect Architecture Blueprint"
-                  >
-                    <GlassIcon name="network" className="w-3.5 h-3.5 text-white/80" />
-                    <span>Blueprint</span>
-                  </button>
-                </div>
+        {/* Opened Case Study Panel (7-col blueprint + 5-col engineering breakdown) */}
+        <div
+          id={`panel-${currentProject.id}`}
+          role="tabpanel"
+          aria-labelledby={`tab-${currentProject.id}`}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start"
+        >
+          <div className="lg:col-span-7 min-w-0">
+            <div className="ticks p-5 sm:p-6 bg-paper-2 rounded-card">
+              <div
+                onClick={() => setActiveProject(currentProject)}
+                className="cursor-pointer"
+              >
+                <ArchitectureDiagram type={currentProject.diagramType} />
+              </div>
 
-                {/* Card Body */}
-                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
-                  <div>
-                    {/* Interactive Directed Monochrome Architecture Diagram */}
-                    <div
-                      onClick={() => setActiveProject(project)}
-                      className="cursor-pointer mb-5"
-                    >
-                      <ArchitectureDiagram type={project.diagramType} />
+              <div className="mt-4 pt-4 border-t border-rule flex flex-wrap items-center justify-between gap-4">
+                <dl className="flex flex-wrap items-center gap-x-8 gap-y-2 m-0">
+                  {currentProject.metrics.map((m) => (
+                    <div key={m.label}>
+                      <dt className="text-xs text-muted">{m.label.toLowerCase()}</dt>
+                      <dd className="text-sm text-ink font-normal m-0 mt-0.5">
+                        {m.value}
+                      </dd>
                     </div>
+                  ))}
+                </dl>
 
-                    {/* Project Title & Description */}
-                    <h3 className="font-display font-normal text-lg sm:text-xl text-white tracking-wide mb-2.5">
+                <button
+                  type="button"
+                  onClick={() => setActiveProject(currentProject)}
+                  className="v-btn v-btn--line v-btn--compact"
+                  title="Inspect architecture blueprint"
+                >
+                  <GlassIcon name="network" className="w-4 h-4 text-muted" />
+                  <span>Inspect blueprint</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 min-w-0 flex flex-col gap-6">
+            <div>
+              <h3 className="text-ink mb-3">{currentProject.title}</h3>
+              <p className="text-ink-2 leading-relaxed">{currentProject.summary}</p>
+            </div>
+
+            <ol className="m-0 p-0 list-none divide-y divide-rule border-t border-b border-rule">
+              {currentProject.architectureNotes.map((note, idx) => (
+                <li key={idx} className="py-3.5 flex items-start gap-3 text-sm text-ink-2">
+                  <span className="num text-muted shrink-0 pt-0.5">0{idx + 1}</span>
+                  <span>{note}</span>
+                </li>
+              ))}
+            </ol>
+
+            <div className="flex flex-wrap items-center gap-2 text-sm text-ink-2">
+              {currentProject.technologies.map((tech) => (
+                <span
+                  key={tech}
+                  className="px-3 py-1 rounded-pill bg-paper-2 text-sm text-ink-2"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+
+            <div className="pt-1">
+              <a
+                href={PROFILE_DATA.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="v-link inline-flex items-center gap-2 text-sm py-2 whitespace-nowrap"
+              >
+                <GlassIcon name="github" className="w-4 h-4 text-muted" />
+                <span>View source on GitHub</span>
+                <GlassIcon name="external-link" className="w-4 h-4 text-muted" />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* All 4 Systems Index Rows (untruncated mobile-friendly hairline ledger) */}
+        <div className="mt-16 pt-2 border-t border-rule">
+          <ul className="m-0 p-0 list-none divide-y divide-rule">
+            {SELECTED_PROJECTS.map((project, idx) => {
+              const isCurrent = project.id === currentProject.id;
+              return (
+                <li
+                  key={project.id}
+                  className="py-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-start md:items-center"
+                >
+                  <div className="md:col-span-6 flex items-baseline gap-4 min-w-0">
+                    <span
+                      className={`num text-sm shrink-0 ${
+                        isCurrent ? 'text-accent' : 'text-muted'
+                      }`}
+                    >
+                      0{idx + 1}
+                    </span>
+                    <h3 className="text-lg text-ink font-normal leading-snug m-0">
                       {project.title}
                     </h3>
-                    <p className="font-sans font-light text-xs sm:text-[13px] text-[#A1A1AA] leading-relaxed mb-5">
-                      {project.summary}
-                    </p>
                   </div>
 
-                  <div>
-                    {/* Key Architectural Metrics Matrix */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.07] border border-white/[0.08] rounded-md bg-white/[0.015] mb-4">
-                      {project.metrics.map((m) => (
-                        <div key={m.label} className="p-3">
-                          <span className="font-mono text-[9px] tracking-[0.2em] text-[#71717A] uppercase block mb-0.5">
-                            {m.label}
-                          </span>
-                          <span className="font-mono text-xs text-white font-light">
-                            {m.value}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Technology Stack Badges & Specs Trigger */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                      <div className="flex flex-wrap gap-1.5">
-                        {project.technologies.map((tech) => (
-                          <span
-                            key={tech}
-                            className="font-mono text-[10px] tracking-wider uppercase text-white/80 bg-white/[0.03] border border-white/[0.08] px-2.5 py-1 rounded"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() => setActiveProject(project)}
-                        className="inline-flex items-center gap-1 font-mono text-[10px] tracking-[0.18em] uppercase text-white/85 hover:text-white border-b border-white/30 hover:border-white pb-0.5 transition-colors"
-                      >
-                        <span>Inspect_Specs</span>
-                        <GlassIcon name="external-link" className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
+                  <div className="md:col-span-4 text-sm text-muted">
+                    {project.technologies.slice(0, 4).join(', ')}
                   </div>
-                </div>
-              </SpotlightCard>
-            </motion.div>
-          ))}
+
+                  <div className="md:col-span-2 flex items-center md:justify-end">
+                    <button
+                      type="button"
+                      onClick={() => setActiveProject(project)}
+                      className="v-link inline-flex items-center gap-1.5 min-h-[44px] px-2 text-sm bg-transparent border-0 cursor-pointer whitespace-nowrap"
+                    >
+                      <span>Blueprint</span>
+                      <GlassIcon name="external-link" className="w-4 h-4 text-muted" />
+                    </button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
 
-      {/* Deep Architecture Specification Modal */}
-      <AnimatePresence>
-        {activeProject && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setActiveProject(null)}
-            className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xl flex items-center justify-center p-4"
+      {/* Architecture Specification Modal (solid Vantage surface, zero glass blur) */}
+      {activeProject && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-project-title"
+          onClick={() => setActiveProject(null)}
+          className="fixed inset-0 z-modal bg-paper/90 grid place-items-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-3xl max-h-[86dvh] overflow-y-auto rounded-card bg-paper-2 border border-rule-2"
           >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 12 }}
-              transition={{ duration: 0.24 }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-3xl rounded-lg bg-[#09090D] border border-white/[0.18] shadow-[0_0_90px_rgba(0,0,0,0.95)] overflow-hidden"
-            >
-              {/* Modal Top Bar */}
-              <div className="flex items-center justify-between px-5 sm:px-6 py-3.5 border-b border-white/[0.08] bg-[#060609]">
-                <div className="flex items-center gap-2 font-mono text-[11px] tracking-[0.18em] uppercase text-[#A1A1AA]">
-                  <GlassIcon name="processor" className="w-4 h-4 text-white/90" />
-                  <span>
-                    SYS_{activeProject.index} // {activeProject.category} BLUEPRINT
-                  </span>
+            <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-rule">
+              <div className="flex items-center gap-2.5 text-sm text-ink-2">
+                <GlassIcon name="processor" className="w-4 h-4 text-accent" />
+                <span>{activeProject.title}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveProject(null)}
+                aria-label="Close blueprint dialog"
+                className="inline-flex items-center justify-center w-11 h-11 rounded-pill text-ink-2 hover:text-ink hover:bg-paper-3 transition-colors cursor-pointer border-0 bg-transparent"
+              >
+                <X className="w-5 h-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="p-6 space-y-6">
+              <ArchitectureDiagram type={activeProject.diagramType} />
+
+              <div>
+                <h3 id="modal-project-title" className="text-ink mb-2">
+                  {activeProject.title}
+                </h3>
+                <p className="text-ink-2 leading-relaxed">{activeProject.summary}</p>
+              </div>
+
+              <div className="pt-4 border-t border-rule">
+                <h4 className="text-base font-normal text-ink mb-3">
+                  System implementation breakdown
+                </h4>
+                <ul className="m-0 p-0 list-none divide-y divide-rule border-t border-b border-rule">
+                  {activeProject.architectureNotes.map((note, index) => (
+                    <li
+                      key={index}
+                      className="py-3 flex items-start gap-3 text-sm text-ink-2"
+                    >
+                      <GlassIcon
+                        name="checkmark"
+                        className="w-4 h-4 text-accent shrink-0 mt-0.5"
+                      />
+                      <span>{note}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+                <div className="flex flex-wrap gap-2">
+                  {activeProject.technologies.map((t) => (
+                    <span
+                      key={t}
+                      className="px-3 py-1 rounded-pill bg-paper-3 text-sm text-ink-2"
+                    >
+                      {t}
+                    </span>
+                  ))}
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setActiveProject(null)}
-                  className="p-1.5 rounded text-[#A1A1AA] hover:text-white hover:bg-white/[0.06] transition-colors"
+
+                <a
+                  href={PROFILE_DATA.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="v-btn v-btn--line v-btn--compact"
                 >
-                  <X className="w-4 h-4" />
-                </button>
+                  <GlassIcon name="github" className="w-4 h-4 text-ink-2" />
+                  <span>GitHub repository</span>
+                  <GlassIcon name="external-link" className="w-4 h-4 text-ink-2" />
+                </a>
               </div>
-
-              {/* Modal Body */}
-              <div className="p-5 sm:p-7 max-h-[82vh] overflow-y-auto space-y-5">
-                <ArchitectureDiagram type={activeProject.diagramType} />
-
-                <div>
-                  <h3 className="font-display font-light text-xl sm:text-2xl text-white tracking-wide">
-                    {activeProject.title}
-                  </h3>
-                  <p className="mt-2 font-sans font-light text-xs sm:text-sm text-[#A1A1AA] leading-relaxed">
-                    {activeProject.summary}
-                  </p>
-                </div>
-
-                <div className="space-y-2.5 border-t border-white/[0.08] pt-4">
-                  <h4 className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#71717A]">
-                    System Implementation Breakdown
-                  </h4>
-                  <div className="divide-y divide-white/[0.06] border border-white/[0.07] rounded-md bg-white/[0.015] px-4">
-                    {activeProject.architectureNotes.map((note, index) => (
-                      <div
-                        key={index}
-                        className="py-2.5 flex items-start gap-2.5 font-sans font-light text-xs sm:text-[13px] text-[#A1A1AA]"
-                      >
-                        <GlassIcon
-                          name="checkmark"
-                          className="w-4 h-4 text-white/85 shrink-0 mt-0.5"
-                        />
-                        <span>{note}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-4">
-                  <div className="flex flex-wrap gap-1.5">
-                    {activeProject.technologies.map((t) => (
-                      <span
-                        key={t}
-                        className="font-mono text-[10px] tracking-wider uppercase text-white/90 bg-white/[0.05] border border-white/[0.1] px-2.5 py-1 rounded"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-
-                  <a
-                    href={PROFILE_DATA.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-white text-[#050507] font-mono text-[11px] font-medium tracking-wider uppercase hover:bg-white/90 transition-colors"
-                  >
-                    <GlassIcon name="github" className="w-3.5 h-3.5 text-[#050507]" />
-                    <span>GitHub Repository</span>
-                    <GlassIcon name="external-link" className="w-3.5 h-3.5 text-[#050507]" />
-                  </a>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

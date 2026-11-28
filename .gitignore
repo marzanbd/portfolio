@@ -16,6 +16,7 @@ lerna-debug.log*
 
 # Agent local skills & locks
 .agents/
+.hallmark/
 skills-lock.json
 
 node_modules

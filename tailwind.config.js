@@ -7,30 +7,69 @@ export default {
   theme: {
     extend: {
       colors: {
-        space: {
-          950: '#050507',
-          900: '#0B0B0E',
-          800: '#121217',
-          700: '#1A1A22',
+        paper: {
+          DEFAULT: 'var(--color-paper)',
+          2: 'var(--color-paper-2)',
+          3: 'var(--color-paper-3)',
         },
-        silver: {
-          100: '#FFFFFF',
-          300: '#D4D4D8',
-          400: '#A1A1AA',
-          600: '#52525B',
-        }
+        ink: {
+          DEFAULT: 'var(--color-ink)',
+          2: 'var(--color-ink-2)',
+        },
+        muted: 'var(--color-muted)',
+        rule: {
+          DEFAULT: 'var(--color-rule)',
+          2: 'var(--color-rule-2)',
+        },
+        accent: {
+          DEFAULT: 'var(--color-accent)',
+          hi: 'var(--color-accent-hi)',
+          ink: 'var(--color-accent-ink)',
+        },
+        focus: 'var(--color-focus)',
+        error: 'var(--color-error)',
+        success: 'var(--color-success)',
+        slot: 'var(--color-slot)',
       },
+      borderColor: ({ theme }) => ({
+        ...theme('colors'),
+        DEFAULT: 'var(--color-rule)',
+      }),
+      divideColor: ({ theme }) => ({
+        ...theme('colors'),
+        DEFAULT: 'var(--color-rule)',
+      }),
       fontFamily: {
-        display: ['"Outfit"', '"Plus Jakarta Sans"', 'sans-serif'],
-        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
+        display: ['var(--font-display)'],
+        body: ['var(--font-body)'],
+        sans: ['var(--font-body)'],
+        mono: ['var(--font-outlier)'],
       },
-      letterSpacing: {
-        cosmic: '0.22em',
-        wideDisplay: '0.08em',
+      borderRadius: {
+        card: 'var(--radius-card)',
+        pill: 'var(--radius-pill)',
+      },
+      zIndex: {
+        base: 'var(--z-base)',
+        raised: 'var(--z-raised)',
+        dropdown: 'var(--z-dropdown)',
+        sticky: 'var(--z-sticky)',
+        'sticky-nav': 'var(--z-sticky-nav)',
+        modal: 'var(--z-modal)',
+        toast: 'var(--z-toast)',
+        tooltip: 'var(--z-tooltip)',
+      },
+      transitionDuration: {
+        micro: 'var(--dur-micro)',
+        short: 'var(--dur-short)',
+        long: 'var(--dur-long)',
+      },
+      transitionTimingFunction: {
+        'v-out': 'var(--ease-out)',
+        'v-in': 'var(--ease-in)',
+        'v-in-out': 'var(--ease-in-out)',
       },
     },
   },
   plugins: [],
-}
-
+};

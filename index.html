@@ -3,22 +3,40 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MD ABDULLAH AL MARZAN — System Integration, Cloud DevOps & Full-Stack Engineer</title>
+    <title>Md Abdullah Al Marzan, System Integration, Cloud DevOps &amp; Full-Stack Engineer</title>
     <meta
       name="description"
-      content="Systems-focused IT Engineer and Full-Stack Developer specializing in System Integration, Cloud & DevOps, and Scalable Web Applications."
+      content="Portfolio of Md Abdullah Al Marzan, specializing in system integration, cloud DevOps infrastructure, and full-stack web engineering from Khulna, Bangladesh."
     />
-    <!-- Google Fonts: Outfit (Thin 200, Light 300, Regular 400), Plus Jakarta Sans (300, 400, 500), JetBrains Mono (300, 400) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&family=Outfit:wght@100;200;300;400;500&family=Plus+Jakarta+Sans:wght@200;300;400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV,SHRP@200..500,0,0..100&family=JetBrains+Mono:wght@400&display=swap"
       rel="stylesheet"
     />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
   </head>
-  <body class="bg-[#050507] text-white antialiased selection:bg-white selection:text-[#050507] overflow-x-hidden">
+  <body class="bg-paper text-ink antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      window.hallmarkSlots = (m) => {
+        for (const [k, v] of Object.entries(m)) {
+          const s = document.querySelector(`[data-slot="${k}"]`);
+          if (!s) continue;
+          const im = new Image();
+          im.src = typeof v === 'string' ? v : v.src;
+          im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || '';
+          s.querySelectorAll(':scope > img').forEach((o) => o.remove());
+          s.prepend(im);
+        }
+      };
+      document.querySelectorAll('[data-slot] img').forEach((i) => {
+        if (i.complete && !i.naturalWidth) i.remove();
+        else i.addEventListener('error', () => i.remove(), { once: true });
+      });
+    </script>
   </body>
 </html>
-

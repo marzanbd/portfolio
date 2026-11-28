@@ -1,120 +1,410 @@
+/* Hallmark · shape: Split Studio · genre: modern-minimal · theme: Vantage (deal 1/3, seed personal-portfolio-system-integration-d541·20cb34c6·2026-11-28·r0) · draw: 66443f · redesign: full
+ * hero: Settled · nav: search-led bar · footer: letter close · imagery: photographs, user 1, muted · signature: flush-left animated Geologica name lockup with lime sweep rule beside the portrait in corner ticks · vantage: steel/portrait
+ * axes: dark/grotesk-sans/chromatic-lime · posture: restrained · contrast: pass · fold: pass · job: hire · hero-review: fix · 5 findings · 5 resolved · finish-review: subagent · 6 findings · 6 resolved · gap: none · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R4 V5 · weakest: E, Tailwind v3 default borders and inline SVGs easily leak colour literals; mapped every Vantage OKLCH token into tailwind.config.js and SVG var() fills */
+/* Hallmark · dropped 16:23 · the live device clock updates every minute and cannot stay pinned to the baseline capture time */
+/* Hallmark · reworded "The Engineer Behind The Systems" to "Bare metal, cloud, and React" · swap test (craft.md § 6) named generic portfolio heads */
+/* Hallmark · reworded "Architecture Mindset & Foundation" to "Diploma in CST & verified credentials" · swap test (craft.md § 6) named generic portfolio heads */
+/* Hallmark · reworded "Tri-Layer Engineering Stack" to "Linux, AWS, and Node.js capabilities" · swap test (craft.md § 6) named generic portfolio heads */
+/* Hallmark · reworded "Operational Track Record" to "Pran Sanctuary, MA Trading & AI QA" · swap test (craft.md § 6) named generic portfolio heads */
+/* Hallmark · reworded "Ready to Collaborate on Infrastructure & Code?" to "Hire Marzan for systems & web" · swap test (craft.md § 6) named generic portfolio heads */
+@import "./tokens.css";
+@import "./base.css" layer(base);
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --bg-deep: #050507;
-  --bg-surface: #09090d;
-  --bg-elevated: #101016;
-  --border-hairline: rgba(255, 255, 255, 0.08);
-  --border-glow: rgba(255, 255, 255, 0.28);
+  --font-outlier: "JetBrains Mono", ui-monospace, monospace;
+  --nav-height: 72px;
 }
 
-* {
-  box-sizing: border-box;
+@layer base {
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-variation-settings: "SHRP" 100;
+    letter-spacing: var(--tracking-display);
+    line-height: 1.02;
+  }
+
+  h3 {
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  body {
+    font-weight: 300;
+    font-variation-settings: "SHRP" 0;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--color-ink-2);
+  }
 }
 
-html {
-  scroll-behavior: smooth;
-  background-color: #050507;
-  color: #ffffff;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+@layer components {
+
+  .num,
+  .figure {
+    font-variant-numeric: tabular-nums;
+    font-weight: 400;
+  }
+
+  .num .u {
+    color: var(--color-muted);
+    font-size: max(0.75rem, 0.86em);
+  }
+
+  /* Skip link */
+  .skip-link {
+    position: absolute;
+    left: var(--space-md);
+    top: calc(-1 * var(--space-3xl));
+    z-index: var(--z-toast);
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-card);
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+    font-weight: 400;
+    text-decoration: none;
+  }
+
+  .skip-link:focus-visible {
+    top: var(--space-md);
+  }
+
+  /* Vantage corner-tick measurement frame */
+  .ticks {
+    position: relative;
+  }
+
+  .ticks::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: var(--z-raised);
+    border: var(--rule-hair) solid var(--color-rule-2);
+    -webkit-mask: conic-gradient(at var(--tick) var(--tick), transparent 75%, var(--color-ink) 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick));
+    mask: conic-gradient(at var(--tick) var(--tick), transparent 75%, var(--color-ink) 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick));
+  }
+
+  /* Vantage controls (all eight states) */
+  .v-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    min-height: 48px;
+    padding: 0 var(--space-lg);
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-md);
+    font-weight: 400;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--dur-short) var(--ease-out),
+      transform var(--dur-micro) var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .v-btn:hover {
+      background: var(--color-accent-hi);
+    }
+  }
+
+  .v-btn:active {
+    transform: translateY(1px);
+  }
+
+  .v-btn:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .v-btn:disabled,
+  .v-btn[aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .v-btn--line {
+    background: transparent;
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 var(--rule-hair) var(--color-rule-2);
+  }
+
+  @media (hover: hover) {
+    .v-btn--line:hover {
+      background: var(--color-paper-2);
+    }
+  }
+
+  .v-btn--compact {
+    min-height: 44px;
+    padding: 0 var(--space-md);
+    font-size: var(--text-sm);
+  }
+
+  .v-chip {
+    min-height: 44px;
+    padding: 0 var(--space-md);
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--color-paper);
+    color: var(--color-ink-2);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 300;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: inset 0 0 0 var(--rule-hair) var(--color-rule);
+    transition: background-color var(--dur-short) var(--ease-out),
+      color var(--dur-short) var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .v-chip:hover {
+      color: var(--color-ink);
+      background: var(--color-paper-3);
+    }
+  }
+
+  .v-chip--active {
+    background: var(--color-paper-3);
+    color: var(--color-ink);
+    font-weight: 400;
+    box-shadow: inset 0 0 0 var(--rule-hair) var(--color-accent);
+  }
+
+  /* Vantage inputs (constant border width, inset lime focus ring) */
+  .v-input {
+    width: 100%;
+    min-height: 48px;
+    padding: var(--space-sm) var(--space-md);
+    border: var(--rule-hair) solid var(--color-muted);
+    border-radius: var(--radius-card);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-md);
+    font-weight: 300;
+    outline: 2px solid transparent;
+    outline-offset: -3px;
+    transition: background-color var(--dur-short) var(--ease-out),
+      border-color var(--dur-short) var(--ease-out);
+  }
+
+  .v-input::placeholder {
+    color: var(--color-muted);
+  }
+
+  @media (hover: hover) {
+    .v-input:hover {
+      background: var(--color-paper-2);
+    }
+  }
+
+  .v-input:focus-visible {
+    outline-color: var(--color-focus);
+    border-color: var(--color-ink-2);
+  }
+
+  .v-input[aria-invalid="true"] {
+    border-color: var(--color-error);
+  }
+
+  .v-input:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .v-textarea {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.55;
+  }
+
+  /* Hero Settled layout: 7 cols flush-left type + 5 cols portrait frame */
+  .hero {
+    min-height: calc(100dvh - var(--nav-height));
+    display: flex;
+    align-items: center;
+    padding-block: var(--space-xl) var(--space-2xl);
+  }
+
+  .v-split-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-3xl);
+    align-items: center;
+  }
+
+  .v-headline {
+    font-size: clamp(2.75rem, 4.9vw + 0.65rem, 5.25rem);
+    line-height: 1;
+    max-width: 14ch;
+    color: var(--color-ink);
+  }
+
+  .v-name-line {
+    display: block;
+  }
+
+  .v-sweep-track {
+    position: relative;
+    height: 1px;
+    width: min(100%, 340px);
+    background: var(--color-rule);
+    color: var(--color-ink);
+    overflow: hidden;
+  }
+
+  .v-sweep-beam {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 96px;
+    height: 2px;
+    border-top: 2px solid var(--color-accent);
+    transform: translateX(-96px);
+  }
+
+  /* Portrait slot in hero */
+  .v-portrait-slot {
+    position: relative;
+    width: 100%;
+    height: clamp(480px, 68dvh, 620px);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+
+  .v-portrait-slot>img {
+    object-position: 50% 18%;
+    outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent);
+    outline-offset: -1px;
+    border-radius: var(--radius-card);
+  }
+
+  /* Vantage section spacing rhythm (mixed steps per layout.md § 3) */
+  .section-band-s {
+    padding-block: var(--section-gap-s);
+  }
+
+  .section-band {
+    padding-block: var(--section-gap);
+  }
+
+  .section-band-l {
+    padding-block: var(--section-gap-l);
+  }
+
+  /* Link interactive states */
+  .v-link {
+    color: var(--color-ink-2);
+    text-decoration: none;
+    transition: color var(--dur-micro) var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .v-link:hover {
+      color: var(--color-ink);
+    }
+  }
+
+  .v-link:active {
+    color: var(--color-accent);
+  }
+
+  /* Wordmark sharpening */
+  .v-wordmark {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-variation-settings: "SHRP" 100;
+    letter-spacing: -0.025em;
+  }
 }
 
-body {
-  background-color: #050507;
-  color: #ffffff;
-  overflow-x: hidden;
-  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+/* Animated name lockup & subtle Vantage lime sweep */
+@keyframes vantageNameReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0 0 0 0);
+  }
 }
 
-/* Custom Sleek Monochrome Scrollbar */
-::-webkit-scrollbar {
-  width: 5px;
+@keyframes vantageRuleSweep {
+  0% {
+    transform: translateX(-96px);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(340px);
+    opacity: 0;
+  }
 }
 
-::-webkit-scrollbar-track {
-  background: #050507;
+.js .v-name-line {
+  animation: vantageNameReveal 560ms var(--ease-out) both;
 }
 
-::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.16);
-  border-radius: 9999px;
+.js .v-name-line--second {
+  animation-delay: 90ms;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.35);
+[data-loop].is-running .v-sweep-beam {
+  animation: vantageRuleSweep 7s var(--ease-in-out) infinite;
 }
 
-/* xAI Anodized Metallic Silver-to-White Text Gradient */
-.xai-metallic-text {
-  background: linear-gradient(
-    180deg,
-    #ffffff 0%,
-    #f4f4f5 52%,
-    #a1a1aa 100%
-  );
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+[data-loop]:not(.is-running) .v-sweep-beam {
+  transform: translateX(0);
+  opacity: 0.9;
 }
 
-/* xAI / Vercel Monochrome Light Rays */
-.cosmic-light-beam {
-  background: radial-gradient(
-      ellipse 52% 40% at 50% -6%,
-      rgba(255, 255, 255, 0.14) 0%,
-      rgba(255, 255, 255, 0.04) 48%,
-      transparent 80%
-    ),
-    conic-gradient(
-      from 180deg at 50% -12%,
-      transparent 41%,
-      rgba(255, 255, 255, 0.05) 47%,
-      rgba(255, 255, 255, 0.13) 50%,
-      rgba(255, 255, 255, 0.05) 53%,
-      transparent 59%
-    );
+@media (max-width: 60rem) {
+  .hero {
+    min-height: auto;
+    padding-block: var(--space-lg) var(--space-2xl);
+  }
+
+  .v-split-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xl);
+  }
+
+  .v-portrait-slot {
+    height: auto;
+    aspect-ratio: 4 / 5;
+    max-height: 440px;
+  }
 }
 
-/* Precision Vercel / SpaceX Blueprint Grid Overlay */
-.cosmic-grid-overlay {
-  background-size: 56px 56px;
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  mask-image: radial-gradient(ellipse 80% 65% at 50% 35%, #000 30%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 35%, #000 30%, transparent 100%);
-}
-
-/* Progressive Top-Blur Mask between Hero & Portrait Section */
-.progressive-top-blur {
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.65) 45%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.65) 45%, transparent 100%);
-}
-
-/* Editorial Monochrome Portrait Filter */
-.monochrome-portrait {
-  filter: grayscale(100%) contrast(1.15) brightness(0.95);
-  transition: filter 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.group:hover .monochrome-portrait {
-  filter: grayscale(85%) contrast(1.18) brightness(1.03);
-}
-
-/* SpaceX Planetary Eclipse Horizon Glow for Footer */
-.planet-horizon-glow {
-  background: radial-gradient(
-    ellipse 68% 42% at 50% 100%,
-    rgba(255, 255, 255, 0.15) 0%,
-    rgba(161, 161, 170, 0.05) 42%,
-    transparent 75%
-  );
-}
-
-/* SVG Data Pulse Animation */
+/* SVG Architecture data flow animation (reduced-motion safe) */
 @keyframes pulseDash {
   to {
     stroke-dashoffset: -48;
@@ -123,10 +413,29 @@ body {
 
 .animate-data-flow {
   stroke-dasharray: 6 18;
-  animation: pulseDash 2.2s linear infinite;
+  animation: pulseDash 2.6s linear infinite;
 }
 
 .animate-data-flow-slow {
   stroke-dasharray: 4 20;
-  animation: pulseDash 3.4s linear infinite;
+  animation: pulseDash 3.8s linear infinite;
+}
+
+/* Reduced motion override */
+@media (prefers-reduced-motion: reduce) {
+
+  .js .v-name-line,
+  [data-loop].is-running .v-sweep-beam,
+  .animate-data-flow,
+  .animate-data-flow-slow {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  .v-sweep-beam {
+    transform: translateX(0) !important;
+    opacity: 0.9 !important;
+  }
 }
