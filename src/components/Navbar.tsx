@@ -7,8 +7,8 @@ interface NavbarProps {
 }
 
 const NAV_ITEMS = [
-  { label: 'Projects', href: '#projects' },
   { label: 'Profile', href: '#portrait' },
+  { label: 'Projects', href: '#projects' },
   { label: 'Credentials', href: '#identity' },
   { label: 'Capabilities', href: '#expertise' },
   { label: 'Experience', href: '#experience' },
@@ -18,7 +18,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-sticky-nav bg-paper">
+    <header className="sticky top-0 z-sticky-nav v-nav-bar border-b border-rule">
       <a className="skip-link" href="#main">
         Skip to content
       </a>

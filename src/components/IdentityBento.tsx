@@ -6,7 +6,7 @@ export const IdentityBento: React.FC = () => {
   const cleanPeriod = IDENTITY_BENTO.education.period.replace(/[—–]/g, ' to ');
 
   return (
-    <section id="identity" className="section-band-l bg-paper">
+    <section id="identity" className="section-band-l bg-paper border-t border-rule">
       <div className="container">
         {/* Split Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end mb-14">
@@ -46,7 +46,7 @@ export const IdentityBento: React.FC = () => {
             </dl>
           </div>
 
-          <div className="lg:col-span-5 lg:pl-10 lg:border-l lg:border-rule flex flex-col justify-between gap-6">
+          <div className="lg:col-span-5 pt-8 border-t border-rule lg:pt-0 lg:border-t-0 lg:pl-10 lg:border-l flex flex-col justify-between gap-6">
             <div className="space-y-4">
               <div className="inline-flex items-center gap-2 text-sm text-muted">
                 <GlassIcon name="graduation-cap" className="w-4 h-4 text-accent" />

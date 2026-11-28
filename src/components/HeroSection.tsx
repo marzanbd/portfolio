@@ -1,27 +1,33 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { GlassIcon } from './GlassIcon';
+import { OrbitalPointCloud } from './OrbitalPointCloud';
+import { StarfieldCanvas } from './StarfieldCanvas';
 import { PROFILE_DATA } from '../data/portfolioData';
 
 interface HeroSectionProps {
   onOpenTerminal: () => void;
   onCopyText: (value: string, label: string) => void;
+  motionPaused: boolean;
+  onToggleMotion: () => void;
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   onOpenTerminal,
   onCopyText,
+  motionPaused,
+  onToggleMotion,
 }) => {
-  const [hoverPaused, setHoverPaused] = useState(false);
+  const isRunning = !motionPaused;
 
   return (
     <section
       id="hero"
       data-loop
-      onPointerEnter={() => setHoverPaused(true)}
-      onPointerLeave={() => setHoverPaused(false)}
-      className={`hero ${!hoverPaused ? 'is-running' : ''}`}
+      className={`hero relative overflow-x-clip ${isRunning ? 'is-running' : ''}`}
     >
-      <div className="container">
+      <StarfieldCanvas running={isRunning} />
+
+      <div className="container relative z-base">
         <div className="v-split-hero">
           {/* Left column: Flush-left animated name lockup aligned directly to column 1 */}
           <div className="flex flex-col items-start gap-6 min-w-0">
@@ -39,8 +45,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               System integration, cloud DevOps, and full-stack software engineered in Khulna, Bangladesh.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <a href="#projects" className="v-btn">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2 w-full sm:w-auto">
+              <a href="#projects" className="v-btn w-full sm:w-auto">
                 <span>Explore architecture</span>
                 <GlassIcon name="arrow-right" className="w-4 h-4 text-accent-ink" />
               </a>
@@ -48,20 +54,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <button
                 type="button"
                 onClick={onOpenTerminal}
-                className="v-btn v-btn--line"
+                className="v-btn v-btn--line w-full sm:w-auto"
               >
                 <GlassIcon name="console" className="w-4 h-4 text-muted" />
                 <span>System terminal</span>
               </button>
             </div>
 
-            {/* Quiet direct links on open ground (preserving all Hero links & copy handler) */}
-            <div className="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+            {/* Quiet direct links on open ground (consistent 44px touch targets, single row on tablet landscape & desktop) */}
+            <div className="pt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
               <a
                 href={PROFILE_DATA.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="v-link inline-flex items-center gap-2 py-1.5 whitespace-nowrap"
+                className="v-link inline-flex items-center gap-2 min-h-[44px] py-2 whitespace-nowrap"
               >
                 <GlassIcon name="github" className="w-4 h-4 text-muted" />
                 <span>GitHub</span>
@@ -71,7 +77,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 href={PROFILE_DATA.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="v-link inline-flex items-center gap-2 py-1.5 whitespace-nowrap"
+                className="v-link inline-flex items-center gap-2 min-h-[44px] py-2 whitespace-nowrap"
               >
                 <GlassIcon name="linkedin" className="w-4 h-4 text-muted" />
                 <span>LinkedIn</span>
@@ -81,7 +87,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 href={PROFILE_DATA.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="v-link inline-flex items-center gap-2 py-1.5 whitespace-nowrap"
+                className="v-link inline-flex items-center gap-2 min-h-[44px] py-2 whitespace-nowrap"
               >
                 <GlassIcon name="whatsapp" className="w-4 h-4 text-muted" />
                 <span>WhatsApp</span>
@@ -99,7 +105,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
               <a
                 href="#portrait"
-                className="v-link inline-flex items-center gap-2 py-1.5 whitespace-nowrap text-muted"
+                className="v-link inline-flex items-center gap-2 min-h-[44px] py-2 whitespace-nowrap text-muted"
               >
                 <GlassIcon name="compass" className="w-4 h-4 text-muted" />
                 <span>Profile</span>
@@ -107,26 +113,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
           </div>
 
-          {/* Right column: Marzan's real portrait in Vantage muted corner-tick frame */}
-          <figure className="m-0 flex flex-col gap-3">
-            <div
-              className="v-portrait-slot ticks"
-              data-slot="hero"
-              data-alt="Portrait of Md Abdullah Al Marzan"
-            >
-              <img
-                src={PROFILE_DATA.portraitUrl}
-                alt="Md Abdullah Al Marzan"
-                width={1024}
-                height={1024}
-                fetchPriority="high"
-              />
+          {/* Right column: 3D orbital systems point-cloud scan (shown on tablet & desktop; hidden on phones) */}
+          <figure className="hidden md:flex m-0 flex-col gap-3 min-w-0">
+            <div className="v-orbit-stage ticks">
+              <OrbitalPointCloud running={isRunning} />
             </div>
             <figcaption className="flex items-center justify-between gap-4 text-sm text-muted">
-              <span>Khulna, Bangladesh</span>
-              <span className="num">
-                22.65<span className="u">° N</span>, 89.78<span className="u">° E</span>
-              </span>
+              <span className="truncate">Three-layer systems scan</span>
+              <button
+                type="button"
+                onClick={onToggleMotion}
+                aria-pressed={motionPaused}
+                className="v-link inline-flex items-center gap-1.5 min-h-[44px] px-1 bg-transparent border-0 cursor-pointer whitespace-nowrap shrink-0 text-sm"
+              >
+                <span>{motionPaused ? 'Resume motion' : 'Pause motion'}</span>
+              </button>
             </figcaption>
           </figure>
         </div>

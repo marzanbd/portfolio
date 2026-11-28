@@ -37,7 +37,7 @@ export const ProjectsSection: React.FC = () => {
       e.preventDefault();
       const prev =
         SELECTED_PROJECTS[
-          (idx - 1 + SELECTED_PROJECTS.length) % SELECTED_PROJECTS.length
+        (idx - 1 + SELECTED_PROJECTS.length) % SELECTED_PROJECTS.length
         ];
       setSelectedId(prev.id);
     }
@@ -46,7 +46,7 @@ export const ProjectsSection: React.FC = () => {
   return (
     <section
       id="projects"
-      className="section-band border-t border-rule bg-paper"
+      className="section-band bg-paper"
     >
       <div className="container">
         {/* Split Head Block: h2 on cols 1-6, lead on cols 7-12 */}
@@ -61,11 +61,11 @@ export const ProjectsSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Interactive Vantage Switcher Tabs */}
+        {/* Interactive Vantage Switcher Tabs (wrap on phones, balanced 2x2 on tablet portrait, single row on 1024px+) */}
         <div
           role="tablist"
           aria-label="Selected system architectures"
-          className="flex items-center gap-2 overflow-x-auto pb-4 border-b border-rule mb-10"
+          className="flex flex-wrap sm:grid sm:grid-cols-2 lg:flex lg:flex-wrap items-center gap-2 pb-4 border-b border-rule mb-10"
         >
           {SELECTED_PROJECTS.map((project, idx) => {
             const isSelected = project.id === currentProject.id;
@@ -80,11 +80,10 @@ export const ProjectsSection: React.FC = () => {
                 tabIndex={isSelected ? 0 : -1}
                 onClick={() => setSelectedId(project.id)}
                 onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                className={`min-h-[44px] px-4 py-2 rounded-card text-sm whitespace-nowrap transition-colors cursor-pointer border ${
-                  isSelected
-                    ? 'bg-paper-2 text-ink border-accent font-normal'
-                    : 'bg-transparent text-ink-2 border-rule hover:bg-paper-2 hover:text-ink font-light'
-                }`}
+                className={`min-h-[44px] px-4 py-2 rounded-card text-sm whitespace-nowrap transition-colors cursor-pointer border ${isSelected
+                  ? 'bg-paper-2 text-ink border-accent font-normal'
+                  : 'bg-transparent text-ink-2 border-rule hover:bg-paper-2 hover:text-ink font-light'
+                  }`}
               >
                 <span className="num text-muted mr-2">0{idx + 1}</span>
                 <span>{SHORT_LABELS[project.id] || project.title}</span>
@@ -101,7 +100,7 @@ export const ProjectsSection: React.FC = () => {
           className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start"
         >
           <div className="lg:col-span-7 min-w-0">
-            <div className="ticks p-5 sm:p-6 bg-paper-2 rounded-card">
+            <div className="ticks p-4 sm:p-6 bg-paper-2 rounded-card">
               <div
                 onClick={() => setActiveProject(currentProject)}
                 className="cursor-pointer"
@@ -187,9 +186,8 @@ export const ProjectsSection: React.FC = () => {
                 >
                   <div className="md:col-span-6 flex items-baseline gap-4 min-w-0">
                     <span
-                      className={`num text-sm shrink-0 ${
-                        isCurrent ? 'text-accent' : 'text-muted'
-                      }`}
+                      className={`num text-sm shrink-0 ${isCurrent ? 'text-accent' : 'text-muted'
+                        }`}
                     >
                       0{idx + 1}
                     </span>

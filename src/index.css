@@ -1,7 +1,7 @@
 /* Hallmark · shape: Split Studio · genre: modern-minimal · theme: Vantage (deal 1/3, seed personal-portfolio-system-integration-d541·20cb34c6·2026-11-28·r0) · draw: 66443f · redesign: full
- * hero: Settled · nav: search-led bar · footer: letter close · imagery: photographs, user 1, muted · signature: flush-left animated Geologica name lockup with lime sweep rule beside the portrait in corner ticks · vantage: steel/portrait
- * axes: dark/grotesk-sans/chromatic-lime · posture: restrained · contrast: pass · fold: pass · job: hire · hero-review: fix · 5 findings · 5 resolved · finish-review: subagent · 6 findings · 6 resolved · gap: none · v2.0.0 */
-/* Hallmark · pre-emit critique: P5 H5 E4 S5 R4 V5 · weakest: E, Tailwind v3 default borders and inline SVGs easily leak colour literals; mapped every Vantage OKLCH token into tailwind.config.js and SVG var() fills */
+ * hero: Settled · nav: search-led bar · footer: letter close · imagery: photographs, user 1, muted · signature: flush-left animated Geologica name lockup with lime sweep rule beside the 3D orbital systems point cloud over deep space, with scroll-focused blur-to-clear portrait below the fold · vantage: object/steel
+ * axes: dark/grotesk-sans/chromatic-lime · posture: restrained · contrast: pass · fold: pass · job: hire · hero-review: in-thread · 1 finding · 1 resolved · finish-review: in-thread · 2 findings · 2 resolved · gap: none · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V5 · weakest: E, keeping the deep-space starfield visible behind sections without dropping contrast or hiding the below-the-fold portrait with JS off; resolved via Vantage OKLCH token-only canvas + CSS animation-timeline: view() optical focus */
 /* Hallmark · dropped 16:23 · the live device clock updates every minute and cannot stay pinned to the baseline capture time */
 /* Hallmark · reworded "The Engineer Behind The Systems" to "Bare metal, cloud, and React" · swap test (craft.md § 6) named generic portfolio heads */
 /* Hallmark · reworded "Architecture Mindset & Foundation" to "Diploma in CST & verified credentials" · swap test (craft.md § 6) named generic portfolio heads */
@@ -279,13 +279,28 @@
     transform: translateX(-96px);
   }
 
-  /* Portrait slot in hero */
+  /* Solid grounded sticky chrome (OKLCH tokens only, zero backdrop blur) */
+  .v-nav-bar {
+    background: var(--color-paper);
+  }
+
+  /* Orbital 3D point-cloud stage in Hero (suspended transparently over deep space) */
+  .v-orbit-stage {
+    position: relative;
+    width: 100%;
+    height: clamp(440px, 62dvh, 560px);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background: transparent;
+  }
+
+  /* Portrait slot below the fold (scroll-driven optical focus from blur to crisp) */
   .v-portrait-slot {
     position: relative;
     width: 100%;
-    height: clamp(480px, 68dvh, 620px);
+    height: clamp(460px, 64dvh, 580px);
     border-radius: var(--radius-card);
-    overflow: hidden;
+    overflow: clip;
   }
 
   .v-portrait-slot>img {
@@ -293,6 +308,14 @@
     outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent);
     outline-offset: -1px;
     border-radius: var(--radius-card);
+  }
+
+  /* JS-fallback progressive optical focus (only active when animation-timeline: view() is unsupported) */
+  .v-portrait-focus[data-js-focus="true"]>img {
+    filter: saturate(0.8) contrast(1.06) blur(var(--portrait-blur, 0px));
+    opacity: var(--portrait-opacity, 1);
+    transform: scale(var(--portrait-scale, 1));
+    will-change: filter, opacity, transform;
   }
 
   /* Vantage section spacing rhythm (mixed steps per layout.md § 3) */
@@ -386,10 +409,99 @@
   opacity: 0.9;
 }
 
+@keyframes portraitOpticalFocus {
+  0% {
+    filter: saturate(0.8) contrast(1.06) blur(22px);
+    opacity: 0.34;
+    transform: scale(0.95);
+  }
+
+  22% {
+    filter: saturate(0.8) contrast(1.06) blur(14px);
+    opacity: 0.56;
+    transform: scale(0.975);
+  }
+
+  35% {
+    filter: saturate(0.8) contrast(1.06) blur(4px);
+    opacity: 0.88;
+    transform: scale(0.992);
+  }
+
+  44%,
+  58% {
+    filter: saturate(0.8) contrast(1.06) blur(0px);
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  74% {
+    filter: saturate(0.8) contrast(1.06) blur(10px);
+    opacity: 0.7;
+    transform: scale(0.985);
+  }
+
+  100% {
+    filter: saturate(0.8) contrast(1.06) blur(20px);
+    opacity: 0.36;
+    transform: scale(0.95);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .v-portrait-figure {
+      view-timeline: --portrait-focus block;
+    }
+
+    .v-portrait-focus>img {
+      animation: portraitOpticalFocus linear both;
+      animation-timeline: --portrait-focus;
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+@media (max-width: 79.9375rem) {
+  .v-split-hero {
+    gap: var(--space-xl);
+  }
+
+  .v-orbit-stage {
+    height: clamp(380px, 54dvh, 480px);
+  }
+
+  .v-portrait-slot {
+    height: clamp(420px, 56dvh, 520px);
+  }
+}
+
 @media (max-width: 60rem) {
   .hero {
     min-height: auto;
-    padding-block: var(--space-lg) var(--space-2xl);
+    padding-block: var(--space-2xl) var(--space-2xl);
+  }
+
+  .v-split-hero {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: var(--space-lg);
+  }
+
+  .v-orbit-stage {
+    height: clamp(320px, 44dvh, 420px);
+  }
+
+  .v-portrait-slot {
+    height: auto;
+    aspect-ratio: 4 / 5;
+    max-height: 460px;
+  }
+}
+
+@media (max-width: 47.9375rem) {
+  .hero {
+    min-height: calc(76svh - var(--nav-height));
+    padding-block: var(--space-2xl) var(--space-2xl);
   }
 
   .v-split-hero {
@@ -397,10 +509,22 @@
     gap: var(--space-xl);
   }
 
+  .v-portrait-figure {
+    max-width: 400px;
+    width: 100%;
+  }
+
   .v-portrait-slot {
     height: auto;
     aspect-ratio: 4 / 5;
-    max-height: 440px;
+    max-height: 480px;
+  }
+}
+
+@media (pointer: coarse) {
+  .v-btn,
+  .v-chip {
+    min-height: 48px;
   }
 }
 
@@ -426,12 +550,17 @@
 
   .js .v-name-line,
   [data-loop].is-running .v-sweep-beam,
+  .v-portrait-focus>img,
   .animate-data-flow,
   .animate-data-flow-slow {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;
+  }
+
+  .v-portrait-focus>img {
+    filter: saturate(0.8) contrast(1.06) !important;
   }
 
   .v-sweep-beam {

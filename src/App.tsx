@@ -12,6 +12,7 @@ import { TelemetryHUD } from './components/TelemetryHUD';
 
 export const App: React.FC = () => {
   const [terminalOpen, setTerminalOpen] = useState(false);
+  const [motionPaused, setMotionPaused] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const handleCopyText = useCallback((value: string, label: string) => {
@@ -43,11 +44,13 @@ export const App: React.FC = () => {
         <HeroSection
           onOpenTerminal={() => setTerminalOpen(true)}
           onCopyText={handleCopyText}
+          motionPaused={motionPaused}
+          onToggleMotion={() => setMotionPaused((prev) => !prev)}
         />
 
-        <ProjectsSection />
-
         <PortraitSection />
+
+        <ProjectsSection />
 
         <IdentityBento />
 
